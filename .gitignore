@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# run artifacts (local debugging only; curated examples live in frontend/public/examples)
+outputs/
+heygen_looks_dump.json
+
+# node / next
+node_modules/
+.next/
+out/
+*.tsbuildinfo
