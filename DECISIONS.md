@@ -1,0 +1,24 @@
+# Decisions
+
+Key product and technical calls, with the reasoning.
+
+## 2026-08: Terminal-first before any UI
+Built the pipeline as standalone CLI stages that save every intermediate file to `outputs/`. Ad quality lives in the prompts, so I wanted to judge brief and script quality on real sites before spending time on a front end. Each stage can be re-run alone, so iterating on a prompt never re-pays for earlier stages.
+
+## 2026-08: Archetypes as few-shot examples, not templates
+The script prompt teaches five UGC archetypes, each with the psychological reason it works ("opening with doubt makes the endorsement feel earned"). The model picks the three that fit the brand and adapts the mechanism, not the wording. Fill-in templates read like ads; this reads more like people.
+
+## 2026-08: Avatar selection by keyword match, not an LLM
+Choosing an avatar from a small curated list is a lookup problem. Tag matching is free, instant and predictable, and better tags improve it.
+
+## 2026-12: Video off in the public demo
+HeyGen cost money every month even with no users, so I disabled the key. Rather than remove the feature, it sits behind `VIDEO_ENABLED`. The API refuses video requests with a clear message, and the UI explains why the button is disabled. One env var brings it back.
+
+## 2026-12: Static examples + capped live runs
+Two ways to try it: six bundled example runs (static JSON, free, load even while the API sleeps) and live runs on the owner's keys, capped at 1 per visitor and 10 per day in total. Examples carry the demo for most visitors; the cap means a shared link can cost at most about 10 runs a day.
+
+## 2026-12: Render, same setup as Sift
+Next.js as a static export on Render's free static hosting, FastAPI as a free Render web service. No server-side rendering is needed, so static hosting is free and fast. The trade-off is the free API's cold start (up to a minute); the page pings the API on load and says so when it's waking up.
+
+## 2026-12: In-memory jobs and caps
+No database. Jobs and counters reset on restart, which is acceptable for a demo with a daily cap. If this ever needed real users, the first upgrade would be Redis or SQLite for jobs and limits.

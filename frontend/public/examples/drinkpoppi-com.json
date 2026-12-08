@@ -1,0 +1,51 @@
+{
+  "slug": "drinkpoppi-com",
+  "url": "https://drinkpoppi.com/",
+  "brand_context": {
+    "product_name": "Poppi",
+    "one_line_pitch": "A prebiotic soda that tastes like real soda but has only 5g of sugar and is better for your gut",
+    "target_audience": "Health-conscious millennials and Gen Z adults (ages 18-35) who miss drinking soda but feel guilty about sugar and empty calories — think people who've switched to sparkling water but still crave something fun and flavorful",
+    "primary_pain_point": "Traditional sodas are loaded with sugar and offer zero nutritional benefit, but healthier alternatives like sparkling water feel boring and unsatisfying",
+    "key_benefits": [
+      "Only 5g of sugar per can — tastes sweet without the sugar overload",
+      "Contains prebiotics to support gut health, making it a functional beverage not just a treat",
+      "Wide range of fun, nostalgic flavors (Root Beer, Orange, Cherry Limeade, Wild Berry, Strawberry Lemon) that scratch the soda itch without the guilt"
+    ],
+    "tone_of_voice": "Playful, upbeat, and unapologetically fun — uses casual language, exclamation points, and leans into community and flavor culture without taking itself too seriously",
+    "proof_points": [
+      "Customer NicholeG: 'poppi Root Beer changed my life!! The fact that it tastes so sweet yet is only 5g of sugar always amazes me!! Definitely a customer for life!'",
+      "Customer jinxthechemist: 'I am in LOVE with Poppi sodas — Cherry Limeade is simply irresistible. Worth every penny!'",
+      "Customer Raq13 describes Orange Poppi as 'an adult version of a childhood staple' — signals strong nostalgia-meets-better-for-you positioning",
+      "Available at major national retailers: Target, Walmart, Kroger — indicating significant retail distribution and mainstream credibility",
+      "Active UGC review program via Bazaarvoice suggests strong, scalable social proof infrastructure"
+    ],
+    "call_to_action": "Shop variety packs directly on the site or find Poppi at nearby retailers like Target and Walmart",
+    "category": "e-commerce / CPG (consumer packaged goods) — better-for-you beverage"
+  },
+  "scripts": [
+    {
+      "archetype": "The Skeptic Convert",
+      "angle": "Sparkling water loyalist gets converted",
+      "hook": "I made fun of people who bought 'healthy soda' for two years. Then my roommate left one in the fridge.",
+      "body": "I genuinely thought it was a gimmick - like, just drink sparkling water and move on. But I grabbed her Cherry Limeade because we were out of everything else, and I finished the whole can before I realized what I was doing. Five grams of sugar. Prebiotics. Actually tastes like a real soda. I texted her immediately asking where she bought it.",
+      "cta": "I know how it sounds, which is why I get it if you're skeptical - but I've gone through two variety packs since then. Link's below.",
+      "full_script": "I made fun of people who bought 'healthy soda' for two years. Then my roommate left one in the fridge. I genuinely thought it was a gimmick - like, just drink sparkling water and move on. But I grabbed her Cherry Limeade because we were out of everything else, and I finished the whole can before I realized what I was doing. Five grams of sugar. Prebiotics. Actually tastes like a real soda. I texted her immediately asking where she bought it. I know how it sounds, which is why I get it if you're skeptical - but I've gone through two variety packs since then. Link's below."
+    },
+    {
+      "archetype": "The Cost Breakdown",
+      "angle": "Price-per-can vs. daily coffee habit reality check",
+      "hook": "I was spending $6 a day on drinks that were either boring or terrible for me. Here's what I do now.",
+      "body": "My old routine: $5 sparkling water from the cafe because soda felt like too much sugar, or I'd just cave and get a Coke and feel gross about it. A Poppi variety pack is around $30 for 15 cans - that's two dollars a can. Five grams of sugar, actual prebiotics, and it comes in Root Beer, Orange, Strawberry Lemon. I've had zero interest in buying regular soda since I found these.",
+      "cta": "The variety pack is the move if you don't know where to start - or just grab one at Target first. Both options are linked below.",
+      "full_script": "I was spending $6 a day on drinks that were either boring or terrible for me. Here's what I do now. My old routine: $5 sparkling water from the cafe because soda felt like too much sugar, or I'd just cave and get a Coke and feel gross about it. A Poppi variety pack is around $30 for 15 cans - that's two dollars a can. Five grams of sugar, actual prebiotics, and it comes in Root Beer, Orange, Strawberry Lemon. I've had zero interest in buying regular soda since I found these. The variety pack is the move if you don't know where to start - or just grab one at Target first. Both options are linked below."
+    },
+    {
+      "archetype": "The Before-and-After",
+      "angle": "The 3pm soda craving that finally has a real answer",
+      "hook": "This is what my 3pm used to look like. This is what it looks like now.",
+      "body": "Before: either a sad plain sparkling water I didn't actually want, or a regular soda I'd regret for the rest of the day. Now: Poppi Orange, which genuinely tastes like the soda I grew up drinking, except it's five grams of sugar and it's doing something good for my gut while I drink it. The craving is gone and I don't feel like I compromised.",
+      "cta": "If the 3pm struggle is real for you, this is the one - linked below so you can grab a pack or just find it at your nearest Walmart.",
+      "full_script": "This is what my 3pm used to look like. This is what it looks like now. Before: either a sad plain sparkling water I didn't actually want, or a regular soda I'd regret for the rest of the day. Now: Poppi Orange, which genuinely tastes like the soda I grew up drinking, except it's five grams of sugar and it's doing something good for my gut while I drink it. The craving is gone and I don't feel like I compromised. If the 3pm struggle is real for you, this is the one - linked below so you can grab a pack or just find it at your nearest Walmart."
+    }
+  ]
+}

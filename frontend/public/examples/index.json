@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "bluetokaicoffee-com",
+    "name": "Blue Tokai Coffee Roasters",
+    "url": "https://bluetokaicoffee.com/",
+    "category": "e-commerce",
+    "pitch": "Indian specialty coffee roaster that sources directly from Indian farms and delivers freshly roasted beans, capsules, cold brew, and no-equipment brews to your door",
+    "color": "#1B3A6B"
+  },
+  {
+    "slug": "www-boat-lifestyle-com",
+    "name": "boAt Lifestyle",
+    "url": "https://www.boat-lifestyle.com/",
+    "category": "e-commerce",
+    "pitch": "Affordable Indian consumer electronics brand selling earbuds, headphones, smartwatches, speakers, and accessories with a youth-first design edge",
+    "color": "#E8001C"
+  },
+  {
+    "slug": "www-rhodeskin-com",
+    "name": "Rhode Skin",
+    "url": "https://www.rhodeskin.com/",
+    "category": "e-commerce",
+    "pitch": "Minimalist, glowy skincare-meets-makeup products designed to give you that effortless 'glazed' look — peptide lip treatments, blushes, luminizers, and hydrating mists that blur the line between skincare and beauty",
+    "color": "#E8D5C4"
+  },
+  {
+    "slug": "drinkpoppi-com",
+    "name": "Poppi",
+    "url": "https://drinkpoppi.com/",
+    "category": "e-commerce / CPG (consumer packaged goods) — better-for-you beverage",
+    "pitch": "A prebiotic soda that tastes like real soda but has only 5g of sugar and is better for your gut",
+    "color": null
+  },
+  {
+    "slug": "nothing-tech",
+    "name": "Nothing Technology",
+    "url": "https://nothing.tech/",
+    "category": "Consumer electronics e-commerce",
+    "pitch": "A consumer tech brand making smartphones, earbuds, and headphones with distinctive transparent design and standout features at competitive prices",
+    "color": null
+  },
+  {
+    "slug": "www-sprinklr-com",
+    "name": "Sprinklr",
+    "url": "https://www.sprinklr.com/",
+    "category": "SaaS — Enterprise CXM (Customer Experience Management) / CCaaS platform",
+    "pitch": "An AI-powered unified platform that manages customer service, social media, marketing, and consumer insights across every channel from one place",
+    "color": null
+  }
+]

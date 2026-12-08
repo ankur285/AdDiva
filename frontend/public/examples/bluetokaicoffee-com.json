@@ -1,0 +1,54 @@
+{
+  "slug": "bluetokaicoffee-com",
+  "url": "https://bluetokaicoffee.com/",
+  "brand_context": {
+    "product_name": "Blue Tokai Coffee Roasters",
+    "one_line_pitch": "Indian specialty coffee roaster that sources directly from Indian farms and delivers freshly roasted beans, capsules, cold brew, and no-equipment brews to your door",
+    "target_audience": "Urban Indian coffee enthusiasts aged 22-38 who are curious about or already into specialty coffee, frustrated with generic supermarket coffee, and want cafe-quality brews at home without always needing expensive equipment",
+    "primary_pain_point": "Most coffee available in India is low-quality, stale, or generic — serious coffee drinkers can't easily access fresh, traceable, single-origin Indian specialty coffee for home brewing",
+    "key_benefits": [
+      "Direct-from-farm Indian single-origin and specialty blends with full traceability to specific estates",
+      "Multiple brew formats for every lifestyle — from full roasted beans to no-equipment Easy Pour bags and ready-to-drink cold brew cans",
+      "10% off first purchase with code TRY10, plus subscriptions for consistent fresh delivery"
+    ],
+    "tone_of_voice": "passionate and knowledgeable but accessible — serious about craft without being pretentious, community-oriented",
+    "proof_points": [
+      "Bestseller product line suggests high repeat purchase demand across multiple SKUs",
+      "Named farm-specific lots (Araku Viishalakshi FPC, Elkhill Estates, Kalledeverapura) signal genuine direct farm relationships",
+      "Broad product ecosystem — roasted beans, capsules, cold brew bags, cans, concentrate drops, and brewing equipment — indicates established scale",
+      "Press section and Investor Relations page suggest media coverage and institutional credibility (confidence: medium)",
+      "B2B wholesale channel implies cafe and hospitality sector adoption",
+      "Physical store presence via stores.bluetokaicoffee.com suggests multi-city retail footprint"
+    ],
+    "call_to_action": "Shop roasted coffee and use code TRY10 for 10% off your first purchase",
+    "category": "e-commerce",
+    "brand_primary_color_hex": "#1B3A6B",
+    "delivery_emotion": "excited"
+  },
+  "scripts": [
+    {
+      "archetype": "The Skeptic Convert",
+      "angle": "Supermarket coffee loyalist discovers single-origin Indian beans",
+      "hook": "I genuinely thought specialty coffee was just a scam to charge you more for the same thing.",
+      "body": "I'd been buying the same supermarket brand for years. Then a friend made me try Blue Tokai — beans from an actual named farm in Araku, roasted that week. I made it at home in a French press and it tasted like what I'd been paying four hundred rupees for at cafes. My partner, who doesn't even like coffee, asked for a second cup. That's when I stopped arguing.",
+      "cta": "If you're where I was six months ago, just try one bag. Code TRY10 gets you ten percent off your first order — link's below.",
+      "full_script": "I genuinely thought specialty coffee was just a scam to charge you more for the same thing. I'd been buying the same supermarket brand for years. Then a friend made me try Blue Tokai — beans from an actual named farm in Araku, roasted that week. I made it at home in a French press and it tasted like what I'd been paying four hundred rupees for at cafes. My partner, who doesn't even like coffee, asked for a second cup. That's when I stopped arguing. If you're where I was six months ago, just try one bag. Code TRY10 gets you ten percent off your first order — link's below."
+    },
+    {
+      "archetype": "The Cost Breakdown",
+      "angle": "Cafe-quality coffee at home costs less than you think — broken down per cup",
+      "hook": "I spend under twelve rupees a cup on coffee that's better than most cafes. Here's the math.",
+      "body": "Two fifty gram bags of Blue Tokai a month — around eight hundred rupees total. That's roughly thirty cups. Twelve rupees a cup, from beans sourced directly from Indian farms, roasted fresh and delivered to my door. My usual cafe order is one eighty and half the time it tastes stale. No equipment either — they have these Easy Pour bags that need nothing. Just hot water.",
+      "cta": "The exact products I use are linked below. First order use code TRY10 for ten percent off.",
+      "full_script": "I spend under twelve rupees a cup on coffee that's better than most cafes. Here's the math. Two fifty gram bags of Blue Tokai a month — around eight hundred rupees total. That's roughly thirty cups. Twelve rupees a cup, from beans sourced directly from Indian farms, roasted fresh and delivered to my door. My usual cafe order is one eighty and half the time it tastes stale. No equipment either — they have these Easy Pour bags that need nothing. Just hot water. The exact products I use are linked below. First order use code TRY10 for ten percent off."
+    },
+    {
+      "archetype": "The Honest Try-On",
+      "angle": "Testing Blue Tokai's no-equipment brew for someone who owns zero coffee gear",
+      "hook": "I have no coffee equipment, no grinder, no French press — so I tried the Blue Tokai Easy Pour bag. Honest review.",
+      "body": "Okay so you literally just tear it open, hang it on your mug, and pour hot water through. That's it. The coffee is from Kalledeverapura estate — whatever that means, it actually tastes like something, not just bitter water. One con: it brews slower than I expected, maybe three minutes. But the flavour was genuinely good. Not 'for a bag' good — just good.",
+      "cta": "If you've been avoiding specialty coffee because you think you need fancy gear, you don't. Link's below, try it yourself.",
+      "full_script": "I have no coffee equipment, no grinder, no French press — so I tried the Blue Tokai Easy Pour bag. Honest review. Okay so you literally just tear it open, hang it on your mug, and pour hot water through. That's it. The coffee is from Kalledeverapura estate — whatever that means, it actually tastes like something, not just bitter water. One con: it brews slower than I expected, maybe three minutes. But the flavour was genuinely good. Not 'for a bag' good — just good. If you've been avoiding specialty coffee because you think you need fancy gear, you don't. Link's below, try it yourself."
+    }
+  ]
+}

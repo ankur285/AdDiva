@@ -1,0 +1,55 @@
+{
+  "slug": "www-rhodeskin-com",
+  "url": "https://www.rhodeskin.com/",
+  "brand_context": {
+    "product_name": "Rhode Skin",
+    "one_line_pitch": "Minimalist, glowy skincare-meets-makeup products designed to give you that effortless 'glazed' look — peptide lip treatments, blushes, luminizers, and hydrating mists that blur the line between skincare and beauty",
+    "target_audience": "Women aged 18–35 who follow skincare-first beauty trends, are influenced by or aware of Hailey Bieber's aesthetic, value a dewy natural look over heavy makeup, and shop beauty products in the $20–$90 range",
+    "primary_pain_point": "Wanting to look effortlessly radiant and 'glazed' without a complicated, heavy makeup routine — needing products that feel like skincare but deliver a polished, luminous finish",
+    "key_benefits": [
+      "Multipurpose products that double as skincare and makeup for a simplified, minimal routine",
+      "Affordable luxury price points ($20–$28 per product) making the aesthetic accessible",
+      "Cult-favorite formulas with thousands of positive reviews (e.g. pocket blush: 7,374 reviews at 4.7 stars; glazing mist: 1,191 reviews at 4.8 stars)"
+    ],
+    "tone_of_voice": "aspirational yet approachable — soft, dreamy, and effortlessly cool without being pretentious",
+    "proof_points": [
+      "Pocket blush rated 4.7/5 stars from 7,374 reviews",
+      "Glazing mist rated 4.8/5 stars from 1,191 reviews",
+      "Pocket bronze rated 4.8/5 stars from 201 reviews",
+      "Peptide lip shape has 2,402 reviews at 4.2 stars",
+      "Early access login system signals strong existing community and demand",
+      "Free US shipping on orders over $45 — low barrier to multi-product purchase",
+      "Products frequently sold in exclusive sets ('only at rhode'), reinforcing brand desirability"
+    ],
+    "call_to_action": "Shop the collection — with urgency driven by early access login for members before general public release",
+    "category": "e-commerce",
+    "brand_primary_color_hex": "#E8D5C4",
+    "delivery_emotion": "soothing"
+  },
+  "scripts": [
+    {
+      "archetype": "The Cost Breakdown",
+      "angle": "Glazed look for under $60 total",
+      "hook": "My entire 'glazed skin' look costs me $56. Let me break it down.",
+      "body": "Glazing mist, $29. Pocket blush, $24. That's literally it. No foundation, no highlight, no contour. I spray, I tap, I walk out the door looking like I actually slept eight hours. Eight months of this routine and I haven't touched my old makeup bag.",
+      "cta": "Both are linked below — free shipping if you grab them together.",
+      "full_script": "My entire 'glazed skin' look costs me $56. Let me break it down. Glazing mist, $29. Pocket blush, $24. That's literally it. No foundation, no highlight, no contour. I spray, I tap, I walk out the door looking like I actually slept eight hours. Eight months of this routine and I haven't touched my old makeup bag. Both are linked below — free shipping if you grab them together."
+    },
+    {
+      "archetype": "The Honest Try-On",
+      "angle": "Testing the glazing mist on dry, dull skin — real results",
+      "hook": "I have dry, dull skin and I tested the Rhode glazing mist everyone's obsessed with. Here's what actually happened.",
+      "body": "First thing I noticed — it doesn't feel sticky, which was my biggest fear. Spritz it over bare skin and you get this soft, lit-from-within glow that somehow doesn't look greasy. One honest con: if you have oily skin, you might want to set it after. But for dry skin? It's the first thing that's made me look awake without doing anything else.",
+      "cta": "If you've been skeptical about mists doing anything real, this one's worth trying — it's linked below.",
+      "full_script": "I have dry, dull skin and I tested the Rhode glazing mist everyone's obsessed with. Here's what actually happened. First thing I noticed — it doesn't feel sticky, which was my biggest fear. Spritz it over bare skin and you get this soft, lit-from-within glow that somehow doesn't look greasy. One honest con: if you have oily skin, you might want to set it after. But for dry skin? It's the first thing that's made me look awake without doing anything else. If you've been skeptical about mists doing anything real, this one's worth trying — it's linked below."
+    },
+    {
+      "archetype": "The Before-and-After",
+      "angle": "Five-product shelf to two — the Rhode edit",
+      "hook": "This was my makeup routine. This is it now.",
+      "body": "I used to do foundation, concealer, highlight, blush, setting spray — every single morning. Now it's the Rhode pocket blush and glazing mist. Same result, I promise. My skin actually looks better because it's getting peptides instead of being suffocated by coverage I didn't need.",
+      "cta": "The two products are linked below if you want to try the swap.",
+      "full_script": "This was my makeup routine. This is it now. I used to do foundation, concealer, highlight, blush, setting spray — every single morning. Now it's the Rhode pocket blush and glazing mist. Same result, I promise. My skin actually looks better because it's getting peptides instead of being suffocated by coverage I didn't need. The two products are linked below if you want to try the swap."
+    }
+  ]
+}

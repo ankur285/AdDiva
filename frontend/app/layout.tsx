@@ -9,7 +9,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "AdDiva",
+  title: "AdDiva: AI UGC ad scripts from any brand URL",
   description: "Turn any brand URL into a UGC ad.",
 };
 

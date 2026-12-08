@@ -1,0 +1,52 @@
+{
+  "slug": "nothing-tech",
+  "url": "https://nothing.tech/",
+  "brand_context": {
+    "product_name": "Nothing Technology",
+    "one_line_pitch": "A consumer tech brand making smartphones, earbuds, and headphones with distinctive transparent design and standout features at competitive prices",
+    "target_audience": "Tech-savvy millennials and Gen Z consumers aged 18-35 who want premium-feeling gadgets with unique aesthetics and genuine features without paying Apple or Samsung flagship prices",
+    "primary_pain_point": "Mainstream smartphones and audio devices all look and feel the same — boring, generic, and overpriced for what you actually get",
+    "key_benefits": [
+      "Distinctive transparent/Glyph LED design that stands out from cookie-cutter devices",
+      "Meaningful hardware features per product: Super Mic noise cancellation on earbuds, 46-hour battery on phone (4b), four 50MP cameras on phone (3), 5-day battery on headphone (a)",
+      "Audio products co-developed with credible audio partners (KEF tuning on Headphone 1) and endorsed by culturally relevant talent (Charli xcx as Global Brand Ambassador and Shareholder)"
+    ],
+    "tone_of_voice": "Cool, minimal, understated confidence — lets the product specs speak with short punchy copy, no hyperbole, anti-corporate aesthetic",
+    "proof_points": [
+      "Charli xcx is both Global Brand Ambassador AND a shareholder, signalling genuine brand buy-in beyond a paid deal",
+      "Headphone (1) custom sound tuned by KEF, a respected high-end audio brand — lending audio credibility",
+      "Phone (4b) claims 'biggest battery ever' in Nothing's lineup at 46-hour call time",
+      "Phone (3) features four 50MP cameras — concrete spec-based credibility",
+      "ear (3a) includes Audio Snapshot and call recording — functional differentiators beyond standard ANC earbuds",
+      "CMF sub-brand (CMF Clip Pro) signals an accessible entry-level line, suggesting broad product ecosystem depth"
+    ],
+    "call_to_action": "Discover each individual product (per-product 'Discover' links driving to product detail pages), with implicit goal of purchase on nothing.tech",
+    "category": "Consumer electronics e-commerce"
+  },
+  "scripts": [
+    {
+      "archetype": "The Skeptic Convert",
+      "angle": "Transparent design looks like a gimmick until you actually own one",
+      "hook": "I thought the see-through back was just a marketing trick. I was wrong.",
+      "body": "I almost bought another black slab of a phone. Then I picked up the Nothing Phone 3 in a store and genuinely could not put it down. Four 50MP cameras, Glyph LEDs that actually do stuff, and it costs less than a basic Samsung flagship. My friend grabbed my arm at dinner to ask what phone that was. Never happened with any phone I've owned.",
+      "cta": "Ask me anything below - link's in my bio if you want to check the specs yourself.",
+      "full_script": "I thought the see-through back was just a marketing trick. I was wrong. I almost bought another black slab of a phone. Then I picked up the Nothing Phone 3 in a store and genuinely could not put it down. Four 50MP cameras, Glyph LEDs that actually do stuff, and it costs less than a basic Samsung flagship. My friend grabbed my arm at dinner to ask what phone that was. Never happened with any phone I've owned. Ask me anything below - link's in my bio if you want to check the specs yourself."
+    },
+    {
+      "archetype": "The Cost Breakdown",
+      "angle": "Premium audio without the premium price - concrete numbers that reframe the value",
+      "hook": "I got KEF-tuned headphones for under two hundred dollars. Let me explain why that's actually insane.",
+      "body": "KEF is a high-end audio brand. Their own headphones start at three hundred, four hundred, more. Nothing co-developed the Headphone 1 with them - same tuning expertise, five-day battery, and Charli xcx is literally a shareholder in the company, not just a paid spokesperson. That last part matters to me. This isn't a collab. People are buying into this thing.",
+      "cta": "Link's below if you want to hear the actual difference - they have a returns window so there's no real risk.",
+      "full_script": "I got KEF-tuned headphones for under two hundred dollars. Let me explain why that's actually insane. KEF is a high-end audio brand. Their own headphones start at three hundred, four hundred, more. Nothing co-developed the Headphone 1 with them - same tuning expertise, five-day battery, and Charli xcx is literally a shareholder in the company, not just a paid spokesperson. That last part matters to me. This isn't a collab. People are buying into this thing. Link's below if you want to hear the actual difference - they have a returns window so there's no real risk."
+    },
+    {
+      "archetype": "The Authority Recommendation",
+      "angle": "Audio enthusiast explaining the one spec most people ignore when buying earbuds",
+      "hook": "I review audio gear and the number one thing people get wrong buying earbuds is ignoring the microphone.",
+      "body": "Everyone obsesses over ANC and ignores call quality. The Nothing ear 3a has a Super Mic system that actually isolates your voice in wind and noise - I tested it on a busy street and the person on the other end heard me clearly. It also has Audio Snapshot, which records your environment so you can capture a sound reference. Forty-one hours total battery. These are functional features, not spec-sheet padding.",
+      "cta": "If you want the ones I'd actually recommend for daily use, they're linked below.",
+      "full_script": "I review audio gear and the number one thing people get wrong buying earbuds is ignoring the microphone. Everyone obsesses over ANC and ignores call quality. The Nothing ear 3a has a Super Mic system that actually isolates your voice in wind and noise - I tested it on a busy street and the person on the other end heard me clearly. It also has Audio Snapshot, which records your environment so you can capture a sound reference. Forty-one hours total battery. These are functional features, not spec-sheet padding. If you want the ones I'd actually recommend for daily use, they're linked below."
+    }
+  ]
+}

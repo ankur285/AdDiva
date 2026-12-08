@@ -1,0 +1,42 @@
+# Render Blueprint: static front end + API, both on the free plan.
+# Examples are static files; only live runs hit the API, which sleeps after 15 idle minutes.
+services:
+  - type: web
+    name: addiva-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [server.py, limits.py, pipeline/**, config/**, requirements.txt, render.yaml]
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: ANTHROPIC_API_KEY
+        sync: false # entered by the owner in the Render dashboard, never in the repo
+      - key: FIRECRAWL_API_KEY
+        sync: false
+      - key: VIDEO_ENABLED
+        value: "false" # HeyGen is off; flip to true and add HEYGEN_API_KEY to bring video back
+      - key: MAX_JOBS_PER_IP
+        value: "1"
+      - key: MAX_JOBS_PER_DAY
+        value: "10"
+      # Render may add a random suffix to the site's hostname, so match by pattern.
+      - key: ALLOWED_ORIGIN_REGEX
+        value: ^https://addiva(-[a-z0-9]+)?\.onrender\.com$
+
+  - type: web
+    name: addiva
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/out
+    buildFilter:
+      paths: [frontend/**, render.yaml]
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE # read at build time; the API's public hostname
+        fromService:
+          name: addiva-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME

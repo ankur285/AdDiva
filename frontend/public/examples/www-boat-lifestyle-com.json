@@ -1,0 +1,52 @@
+{
+  "slug": "www-boat-lifestyle-com",
+  "url": "https://www.boat-lifestyle.com/",
+  "brand_context": {
+    "product_name": "boAt Lifestyle",
+    "one_line_pitch": "Affordable Indian consumer electronics brand selling earbuds, headphones, smartwatches, speakers, and accessories with a youth-first design edge",
+    "target_audience": "Indian millennials and Gen Z aged 16-35 who want stylish, feature-rich audio and tech gadgets without paying premium brand prices — students, gamers, fitness enthusiasts, and first-time earphone buyers",
+    "primary_pain_point": "Getting decent-quality, good-looking audio and tech gear in India without spending on expensive imported brands",
+    "key_benefits": [
+      "Wide product range covering every audio and lifestyle tech need — from TWS earbuds and neckbands to smartwatches, speakers, and even trimmers and dashcams",
+      "15-month warranty (12+3 months extended) offering more coverage than most budget competitors",
+      "Regular discounts and prepaid deals (e.g. extra 5% off with code BOATHEAD) making products even more accessible"
+    ],
+    "tone_of_voice": "energetic, youth-oriented, bold, and aspirational with a desi swagger — not clinical, not luxury, but confident and fun",
+    "proof_points": [
+      "Offers a 12+3 month warranty program (15 months total) on products purchased after April 2025",
+      "Has dedicated Gaming Series (Immortal), premium Nirvana Series, and now expanding into trimmers, dashcams, and projectors — signaling scale and brand breadth",
+      "Runs active sale events like 'boAthead Days' with promo codes, indicating a large and engaged repeat customer base",
+      "Product personalization collection available, suggesting strong enough demand to support custom orders (lower confidence)"
+    ],
+    "call_to_action": "Shop Now — browse deals, use code BOATHEAD for 5% off prepaid orders",
+    "category": "e-commerce",
+    "brand_primary_color_hex": "#E8001C",
+    "delivery_emotion": "excited"
+  },
+  "scripts": [
+    {
+      "archetype": "The Skeptic Convert",
+      "angle": "Budget brand doubt flipped by real daily use",
+      "hook": "My friend said boAt was just a cheap knockoff brand. Then he borrowed my earbuds for a week and wouldn't give them back.",
+      "body": "I bought the Airdopes for under two thousand rupees expecting them to die in a month. That was eight months ago. ANC actually blocks out my college canteen, the battery lasts my entire commute plus gym session, and they still look fresh. He finally ordered his own pair last week.",
+      "cta": "Drop your budget in the comments and I'll tell you exactly which one to get — link's below, use code BOATHEAD for an extra five percent off prepaid.",
+      "full_script": "My friend said boAt was just a cheap knockoff brand. Then he borrowed my earbuds for a week and wouldn't give them back. I bought the Airdopes for under two thousand rupees expecting them to die in a month. That was eight months ago. ANC actually blocks out my college canteen, the battery lasts my entire commute plus gym session, and they still look fresh. He finally ordered his own pair last week. Drop your budget in the comments and I'll tell you exactly which one to get — link's below, use code BOATHEAD for an extra five percent off prepaid."
+    },
+    {
+      "archetype": "The Cost Breakdown",
+      "angle": "Full audio and lifestyle tech setup price versus premium brand equivalent",
+      "hook": "My entire audio setup — earbuds, headphones, and smartwatch — cost me less than one pair of Sony headphones. Here's the breakdown.",
+      "body": "Airdopes TWS earbuds, fourteen hundred rupees. Rockerz headphones for long study sessions, seventeen hundred. Wave smartwatch, two thousand two hundred. Total under fifty-five hundred, with a fifteen-month warranty on everything. My friend spent eight thousand on just the Sony earbuds. Same commute, same gym, same result.",
+      "cta": "All three are linked below — and if you pay prepaid, use code BOATHEAD for another five percent off.",
+      "full_script": "My entire audio setup — earbuds, headphones, and smartwatch — cost me less than one pair of Sony headphones. Here's the breakdown. Airdopes TWS earbuds, fourteen hundred rupees. Rockerz headphones for long study sessions, seventeen hundred. Wave smartwatch, two thousand two hundred. Total under fifty-five hundred, with a fifteen-month warranty on everything. My friend spent eight thousand on just the Sony earbuds. Same commute, same gym, same result. All three are linked below — and if you pay prepaid, use code BOATHEAD for another five percent off."
+    },
+    {
+      "archetype": "The Honest Try-On",
+      "angle": "Real gym and commute test with one genuine flaw admitted",
+      "hook": "I've been wearing these boAt earbuds through every workout and metro ride for six weeks. Honest review — one thing actually bothered me.",
+      "body": "Sound quality and fit? Genuinely solid — they didn't fall out once during jump rope, and the bass hits harder than I expected at this price. ANC is decent, not flagship-level but good enough for the metro crowd. The one real thing: the touch controls take two or three days to get used to, I kept skipping songs by accident. After that learning curve though, zero complaints. Six weeks in, still going strong.",
+      "cta": "If you've been sitting on the fence between this and spending double on a foreign brand, I'd say don't — link's below.",
+      "full_script": "I've been wearing these boAt earbuds through every workout and metro ride for six weeks. Honest review — one thing actually bothered me. Sound quality and fit? Genuinely solid — they didn't fall out once during jump rope, and the bass hits harder than I expected at this price. ANC is decent, not flagship-level but good enough for the metro crowd. The one real thing: the touch controls take two or three days to get used to, I kept skipping songs by accident. After that learning curve though, zero complaints. Six weeks in, still going strong. If you've been sitting on the fence between this and spending double on a foreign brand, I'd say don't — link's below."
+    }
+  ]
+}

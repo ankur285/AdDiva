@@ -1,0 +1,50 @@
+{
+  "slug": "www-sprinklr-com",
+  "url": "https://www.sprinklr.com/",
+  "brand_context": {
+    "product_name": "Sprinklr",
+    "one_line_pitch": "An AI-powered unified platform that manages customer service, social media, marketing, and consumer insights across every channel from one place",
+    "target_audience": "Enterprise-level CX, marketing, and customer service leaders at large brands in industries like retail, telecom, financial services, and travel — specifically VPs and Directors managing distributed teams across multiple digital channels",
+    "primary_pain_point": "Large enterprises struggle to manage fragmented customer experience tools across social, voice, chat, and digital channels, leading to siloed teams, inconsistent customer interactions, and no unified view of the customer",
+    "key_benefits": [
+      "Unified platform replacing multiple point solutions — service, social, insights, and marketing all in one system",
+      "AI-powered automation across contact center, agent assistance, social listening, and content — reducing manual workload at scale",
+      "Omnichannel coverage spanning inbound/outbound contact center, live chat, social, IVR, and more so no customer touchpoint is missed"
+    ],
+    "tone_of_voice": "Professional, enterprise-authoritative, and aspirational — positions itself as a serious infrastructure decision for large organizations, not a scrappy startup tool",
+    "proof_points": [
+      "Named a Strong Performer in The Forrester Wave: CCaaS Platforms, Q2 2025",
+      "Aramex case study: delivers world-class CX with AI-powered CCaaS and 24/7 customer care",
+      "Serves major industries including Financial Services, Retail, Telecom, Government, and CPG — implying blue-chip enterprise clientele",
+      "Available in 6 languages (English, German, French, Spanish, Arabic, Japanese) — indicating global enterprise scale"
+    ],
+    "call_to_action": "Book a demo",
+    "category": "SaaS — Enterprise CXM (Customer Experience Management) / CCaaS platform"
+  },
+  "scripts": [
+    {
+      "archetype": "The Skeptic Convert",
+      "angle": "IT leader who doubted platform consolidation could actually work at enterprise scale",
+      "hook": "Our CTO told me no single platform could replace our entire CX stack. Then we ran the pilot.",
+      "body": "We had eleven different tools — social, voice, chat, analytics — none of them talking to each other. I assumed consolidating them meant compromising somewhere. Six months into Sprinklr, our average handle time dropped, our agents stopped toggling between five screens, and my team actually has a single view of every customer interaction. My CTO asked me to present it to the board. That's when I stopped calling it an experiment.",
+      "cta": "If you're managing a fragmented stack and tired of defending it internally, book a demo — link's below.",
+      "full_script": "Our CTO told me no single platform could replace our entire CX stack. Then we ran the pilot. We had eleven different tools — social, voice, chat, analytics — none of them talking to each other. I assumed consolidating them meant compromising somewhere. Six months into Sprinklr, our average handle time dropped, our agents stopped toggling between five screens, and my team actually has a single view of every customer interaction. My CTO asked me to present it to the board. That's when I stopped calling it an experiment. If you're managing a fragmented stack and tired of defending it internally, book a demo — link's below."
+    },
+    {
+      "archetype": "The Authority Recommendation",
+      "angle": "CX consultant who has evaluated dozens of enterprise platforms and explains the one decision criterion most buyers get wrong",
+      "hook": "I've evaluated over thirty enterprise CX platforms. Most companies are buying the wrong thing — and here's why.",
+      "body": "Everyone shops by channel — they buy a contact center tool, then a social tool, then a listening tool, and they wonder why their data never lines up. The thing that actually matters is whether those systems share a single data layer. When your social interaction and your voice call and your chat conversation all live in one record, your AI gets smarter, your agents get faster, and your leadership actually sees what's happening. Sprinklr is the only platform I've seen built that way from the ground up, not stitched together through acquisitions.",
+      "cta": "If you're mid-evaluation and want to know the right questions to ask, book a demo and bring your current vendor list — link's below.",
+      "full_script": "I've evaluated over thirty enterprise CX platforms. Most companies are buying the wrong thing — and here's why. Everyone shops by channel — they buy a contact center tool, then a social tool, then a listening tool, and they wonder why their data never lines up. The thing that actually matters is whether those systems share a single data layer. When your social interaction and your voice call and your chat conversation all live in one record, your AI gets smarter, your agents get faster, and your leadership actually sees what's happening. Sprinklr is the only platform I've seen built that way from the ground up, not stitched together through acquisitions. If you're mid-evaluation and want to know the right questions to ask, book a demo and bring your current vendor list — link's below."
+    },
+    {
+      "archetype": "The Before-and-After",
+      "angle": "Visualizing the operational chaos of a fragmented CX stack versus the clarity of a unified platform",
+      "hook": "If your Monday morning reporting looks like this, your stack is costing you more than you think. (show: multiple dashboards open across screens, spreadsheets, Slack escalations)",
+      "body": "That was us — six dashboards, two reporting tools, and a weekly all-hands just to align on what actually happened with customers the week before. Now it's one platform, one view, and our VP of CX can see contact center, social, and digital interactions without a single spreadsheet. We cut our reporting prep time by more than half and reallocated those hours to actually improving the experience.",
+      "cta": "If that first clip looked familiar, it's worth seeing what the other side looks like — book a demo below.",
+      "full_script": "If your Monday morning reporting looks like this, your stack is costing you more than you think. That was us — six dashboards, two reporting tools, and a weekly all-hands just to align on what actually happened with customers the week before. Now it's one platform, one view, and our VP of CX can see contact center, social, and digital interactions without a single spreadsheet. We cut our reporting prep time by more than half and reallocated those hours to actually improving the experience. If that first clip looked familiar, it's worth seeing what the other side looks like — book a demo below."
+    }
+  ]
+}
