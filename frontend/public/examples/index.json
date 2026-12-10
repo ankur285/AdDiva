@@ -5,7 +5,8 @@
     "url": "https://bluetokaicoffee.com/",
     "category": "e-commerce",
     "pitch": "Indian specialty coffee roaster that sources directly from Indian farms and delivers freshly roasted beans, capsules, cold brew, and no-equipment brews to your door",
-    "color": "#1B3A6B"
+    "color": "#1B3A6B",
+    "has_video": false
   },
   {
     "slug": "www-boat-lifestyle-com",
@@ -13,7 +14,8 @@
     "url": "https://www.boat-lifestyle.com/",
     "category": "e-commerce",
     "pitch": "Affordable Indian consumer electronics brand selling earbuds, headphones, smartwatches, speakers, and accessories with a youth-first design edge",
-    "color": "#E8001C"
+    "color": "#E8001C",
+    "has_video": false
   },
   {
     "slug": "www-rhodeskin-com",
@@ -21,7 +23,8 @@
     "url": "https://www.rhodeskin.com/",
     "category": "e-commerce",
     "pitch": "Minimalist, glowy skincare-meets-makeup products designed to give you that effortless 'glazed' look — peptide lip treatments, blushes, luminizers, and hydrating mists that blur the line between skincare and beauty",
-    "color": "#E8D5C4"
+    "color": "#E8D5C4",
+    "has_video": false
   },
   {
     "slug": "drinkpoppi-com",
@@ -29,7 +32,8 @@
     "url": "https://drinkpoppi.com/",
     "category": "e-commerce / CPG (consumer packaged goods) — better-for-you beverage",
     "pitch": "A prebiotic soda that tastes like real soda but has only 5g of sugar and is better for your gut",
-    "color": null
+    "color": null,
+    "has_video": false
   },
   {
     "slug": "nothing-tech",
@@ -37,7 +41,8 @@
     "url": "https://nothing.tech/",
     "category": "Consumer electronics e-commerce",
     "pitch": "A consumer tech brand making smartphones, earbuds, and headphones with distinctive transparent design and standout features at competitive prices",
-    "color": null
+    "color": null,
+    "has_video": false
   },
   {
     "slug": "www-sprinklr-com",
@@ -45,6 +50,16 @@
     "url": "https://www.sprinklr.com/",
     "category": "SaaS — Enterprise CXM (Customer Experience Management) / CCaaS platform",
     "pitch": "An AI-powered unified platform that manages customer service, social media, marketing, and consumer insights across every channel from one place",
-    "color": null
+    "color": null,
+    "has_video": false
+  },
+  {
+    "slug": "www-snitch-co-in",
+    "name": "Snitch (snitch.com / snitch.co.in)",
+    "url": "https://www.snitch.co.in/",
+    "category": "e-commerce",
+    "pitch": "Indian men's fast-fashion brand offering trendy, affordable clothing for style-conscious young men",
+    "color": null,
+    "has_video": false
   }
 ]

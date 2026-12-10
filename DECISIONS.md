@@ -28,3 +28,6 @@ The talking-head video is the most impressive part of the demo, so I turned it b
 
 ## 2026-12: Failed runs don't cost the visitor, and errors say whose fault it is
 The first live test failed because the Anthropic account was out of credit. The visitor saw "some sites block automated reading" and lost their one run for the day. Now a failed run is refunded, and the message depends on the stage: a scrape failure points at the site, and anything after that says the problem is on our side. Showing a recruiter "your URL is the problem" when it was our billing would undercut the whole demo.
+
+## 2026-12: Dark landing page built around a product mockup
+Reworked the UI after looking at how AI ad tools present themselves: dark theme, one centred headline, and a mockup window instead of a "How it works" grid. Five chips (one per script format) switch the mockup between real example runs: steps on the left, a 9:16 preview on the right. It shows the product instead of describing it. Kept it MVP-sized: no extra sections, our own colours and copy. Where no rendered video exists, the phone plays the script as captions and is labelled "Script preview" so it never passes for a real ad.

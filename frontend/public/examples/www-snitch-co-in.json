@@ -1,0 +1,49 @@
+{
+  "slug": "www-snitch-co-in",
+  "url": "https://www.snitch.co.in/",
+  "brand_context": {
+    "product_name": "Snitch (snitch.com / snitch.co.in)",
+    "one_line_pitch": "Indian men's fast-fashion brand offering trendy, affordable clothing for style-conscious young men",
+    "target_audience": "Indian men aged 18-30 who follow fashion trends, want stylish clothing at accessible price points, and shop online — likely tier-1 and tier-2 city dwellers active on Instagram and influenced by streetwear and influencer culture",
+    "primary_pain_point": "Young Indian men struggle to find trendy, well-fitting, affordable clothing that matches current fashion trends without paying premium brand prices",
+    "key_benefits": [
+      "On-trend men's fashion that mirrors current styles seen on social media and runways",
+      "Affordable pricing making fashion-forward clothing accessible without breaking the budget",
+      "India-focused sizing, fits, and style sensibilities tailored to the Indian male consumer"
+    ],
+    "tone_of_voice": "Bold, confident, aspirational with a youthful street-culture edge — think cool older brother who knows style",
+    "proof_points": [
+      "Brand credibility signal: migrated to premium domain snitch.com, suggesting growth and brand investment — lower confidence",
+      "Known in Indian DTC fashion space as a fast-growing men's fashion brand with significant social media following — lower confidence",
+      "Reportedly featured on Shark Tank India, lending mainstream credibility — lower confidence"
+    ],
+    "call_to_action": "Shop the latest men's clothing collections on snitch.com",
+    "category": "e-commerce"
+  },
+  "scripts": [
+    {
+      "archetype": "The Cost Breakdown",
+      "angle": "Full outfit under ₹2000",
+      "hook": "This entire outfit cost me under ₹2000. Let me break it down.",
+      "body": "Oversized graphic tee, ₹699. Relaxed-fit cargo pants, ₹999. That's the whole fit — no mall brands, no compromise on how it looks. I've worn this combination three times in two weeks because people keep asking where it's from.",
+      "cta": "Everything's linked below if you want the exact pieces.",
+      "full_script": "This entire outfit cost me under ₹2000. Let me break it down. Oversized graphic tee, ₹699. Relaxed-fit cargo pants, ₹999. That's the whole fit — no mall brands, no compromise on how it looks. I've worn this combination three times in two weeks because people keep asking where it's from. Everything's linked below if you want the exact pieces."
+    },
+    {
+      "archetype": "The Honest Try-On",
+      "angle": "Does Snitch actually fit Indian body types or just look good on models",
+      "hook": "I'm 5'10\", broad shoulders, and I ordered the fits everyone on my Instagram is wearing. Let's see if they actually look good off the model.",
+      "body": "Okay, the shoulders sit right — which almost never happens with online brands for me. The length on the tee is perfect, not too cropped, not swallowing me whole. One thing to know: the slim-fit trousers are genuinely slim, so if you're thicker in the thighs, size up. But the oversized pieces? Exactly what they say.",
+      "cta": "If you've been hesitating because you don't know how it'll fit you, check the size guide — it's actually accurate. Link's below.",
+      "full_script": "I'm 5'10\", broad shoulders, and I ordered the fits everyone on my Instagram is wearing. Let's see if they actually look good off the model. Okay, the shoulders sit right — which almost never happens with online brands for me. The length on the tee is perfect, not too cropped, not swallowing me whole. One thing to know: the slim-fit trousers are genuinely slim, so if you're thicker in the thighs, size up. But the oversized pieces? Exactly what they say. If you've been hesitating because you don't know how it'll fit you, check the size guide — it's actually accurate. Link's below."
+    },
+    {
+      "archetype": "The Skeptic Convert",
+      "angle": "Thought fast fashion meant bad quality — got proven wrong",
+      "hook": "My stylist friend told me Indian fast fashion brands weren't worth it. Then he borrowed my Snitch jacket.",
+      "body": "I assumed affordable meant it'd look cheap in person — wrong. The fabric actually holds its shape, and three washes in, the print hasn't cracked or faded. My friend literally asked me which brand it was before returning it. That's when I stopped overthinking it.",
+      "cta": "Drop your questions in the comments if you're on the fence — happy to answer. Link's in the bio if you want to just go for it.",
+      "full_script": "My stylist friend told me Indian fast fashion brands weren't worth it. Then he borrowed my Snitch jacket. I assumed affordable meant it'd look cheap in person — wrong. The fabric actually holds its shape, and three washes in, the print hasn't cracked or faded. My friend literally asked me which brand it was before returning it. That's when I stopped overthinking it. Drop your questions in the comments if you're on the fence — happy to answer. Link's in the bio if you want to just go for it."
+    }
+  ]
+}

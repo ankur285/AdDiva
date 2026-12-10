@@ -36,12 +36,29 @@ export function Progress({ job }: { job: Job }) {
 
   return (
     <section className="max-w-lg mx-auto px-5 sm:px-6 pt-20 pb-32">
-      <p className="text-sm font-semibold text-[var(--text-muted)] mb-2 truncate">{hostOf(job.url)}</p>
-      <h2 className="text-3xl font-extrabold tracking-tight mb-10">
-        {isVideo ? "Your video is rendering." : "Your ads are taking shape."}
+      <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-10 text-center">
+        {isVideo ? (
+          <>
+            Your video is <span className="gradient-text">rendering.</span>
+          </>
+        ) : (
+          <>
+            Your ads are <span className="gradient-text">taking shape.</span>
+          </>
+        )}
       </h2>
 
-      <ol className="card p-2" aria-live="polite">
+      <div className="window">
+        <div className="window-bar">
+          <div className="window-dots" aria-hidden>
+            <span />
+            <span />
+            <span />
+          </div>
+          <p className="flex-1 text-center text-sm font-semibold text-[var(--text-soft)] truncate">{hostOf(job.url)}</p>
+          <span className="w-[45px]" aria-hidden />
+        </div>
+      <ol className="p-2" aria-live="polite">
         {isVideo
           ? VIDEO_STEPS.map((s, i) => {
               const next = VIDEO_STEPS[i + 1];
@@ -52,6 +69,7 @@ export function Progress({ job }: { job: Job }) {
               <Step key={s.key} label={s.label} state={i < current ? "done" : i === current ? "active" : "todo"} />
             ))}
       </ol>
+      </div>
 
       <p className="text-sm text-[var(--text-muted)] mt-6 text-center">
         {elapsed}s elapsed · usually {isVideo ? "2–4 minutes" : "40–90 seconds"}
@@ -66,7 +84,7 @@ function Step({ label, state }: { label: string; state: "done" | "active" | "tod
       <span
         className={`h-7 w-7 rounded-full grid place-items-center text-xs font-bold shrink-0 ${
           state === "done"
-            ? "bg-[var(--text)] text-[var(--bg)]"
+            ? "bg-[var(--accent)] text-[#14141b]"
             : state === "active"
               ? "border-2 border-[var(--accent)] spinner"
               : "border-2 border-[var(--border-strong)]"

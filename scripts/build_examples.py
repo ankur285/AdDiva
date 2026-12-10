@@ -20,10 +20,20 @@ EXAMPLE_RUNS = [
     "drinkpoppi-com-20260813-151412",
     "nothing-tech-20260813-152120",
     "www-sprinklr-com-20260813-151705",
+    "www-snitch-co-in-20260813-152423",
 ]
+
+# Optional rendered videos: run -> index (0-based) of the script it was made from.
+# The mp4 must sit at frontend/public/videos/<slug>.mp4; runs without one are skipped.
+VIDEO_SCRIPTS = {
+    "www-snitch-co-in-20260813-152423": 0,
+    "www-boat-lifestyle-com-20260817-153011": 0,
+    "bluetokaicoffee-com-20260813-155126": 2,
+}
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT_DIR = os.path.join(ROOT, "frontend", "public", "examples")
+VIDEO_DIR = os.path.join(ROOT, "frontend", "public", "videos")
 
 
 def load(run: str, name: str):
@@ -43,6 +53,10 @@ def main():
             sys.exit(f"Missing file for run {run}: {e}")
         slug = re.sub(r"-\d{8}-\d{6}$", "", run)
         example = {"slug": slug, "url": url, "brand_context": brand, "scripts": scripts}
+        video = None
+        if run in VIDEO_SCRIPTS and os.path.exists(os.path.join(VIDEO_DIR, f"{slug}.mp4")):
+            video = {"src": f"/videos/{slug}.mp4", "script_index": VIDEO_SCRIPTS[run]}
+            example["video"] = video
         with open(os.path.join(OUT_DIR, f"{slug}.json"), "w", encoding="utf-8") as f:
             json.dump(example, f, indent=2, ensure_ascii=False)
         index.append({
@@ -52,6 +66,7 @@ def main():
             "category": brand.get("category", ""),
             "pitch": brand.get("one_line_pitch", ""),
             "color": brand.get("brand_primary_color_hex"),
+            "has_video": video is not None,
         })
         print(f"wrote {slug}.json")
     with open(os.path.join(OUT_DIR, "index.json"), "w", encoding="utf-8") as f:

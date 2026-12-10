@@ -94,7 +94,9 @@ def generate_video(
         if status == "completed":
             return status_data["video_url"]
         if status == "failed":
-            raise RuntimeError(f"Video generation failed: {status_data.get('error')}")
+            # v3 reports failure_code / failure_message; older replies used "error".
+            reason = status_data.get("failure_message") or status_data.get("error")
+            raise RuntimeError(f"Video generation failed: {status_data.get('failure_code')} {reason}")
 
         print(f"  status: {status}, waiting {poll_interval}s...")
         time.sleep(poll_interval)

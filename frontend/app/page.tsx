@@ -139,8 +139,8 @@ export default function Home() {
         url={shown.kind === "example" ? shown.example.url : shown.job.url}
         brand={shown.kind === "example" ? shown.example.brand_context : shown.job.brand_context!}
         scripts={shown.kind === "example" ? shown.example.scripts : shown.job.scripts ?? []}
-        videoUrl={shown.kind === "live" ? job?.video_url ?? null : null}
-        videoScriptIndex={chosenIndex}
+        videoUrl={shown.kind === "live" ? job?.video_url ?? null : shown.example.video?.src ?? null}
+        videoScriptIndex={shown.kind === "live" ? chosenIndex : shown.example.video?.script_index ?? 0}
         config={config}
         actionError={formError}
         onGenerateVideo={shown.kind === "live" ? handleGenerateVideo : undefined}

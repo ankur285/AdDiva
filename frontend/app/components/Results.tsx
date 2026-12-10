@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BrandContext, Config, hostOf, Script, shortCategory, textOn } from "../lib/api";
+import { BrandContext, Config, displayName, hostOf, Script, shortCategory, textOn } from "../lib/api";
 
 type Props = {
   source: "example" | "live";
@@ -24,8 +24,8 @@ function estimateSeconds(text: string) {
 export function Results(props: Props) {
   const { source, url, brand, scripts, videoUrl, videoScriptIndex, onReset } = props;
   const [active, setActive] = useState(videoUrl ? videoScriptIndex : 0);
-  const color = brand.brand_primary_color_hex || "var(--text)";
-  const name = brand.product_name || hostOf(url);
+  const color = brand.brand_primary_color_hex || "var(--surface-2)";
+  const name = displayName(brand.product_name, url);
 
   return (
     <section className="max-w-6xl mx-auto px-5 sm:px-6 pt-8 pb-24">
@@ -40,7 +40,7 @@ export function Results(props: Props) {
 
       <div className="flex items-start gap-4 mb-10">
         <span
-          className="h-14 w-14 rounded-2xl grid place-items-center text-2xl font-extrabold shrink-0 shadow-sm"
+          className="h-14 w-14 rounded-2xl grid place-items-center text-2xl font-extrabold shrink-0 ring-1 ring-white/15"
           style={{ background: color, color: textOn(brand.brand_primary_color_hex) }}
         >
           {name[0]}
@@ -57,8 +57,12 @@ export function Results(props: Props) {
         <div className="card p-4 mb-8 grid sm:grid-cols-[260px_1fr] gap-6 items-center">
           <video src={videoUrl} controls className="w-full rounded-xl bg-black aspect-[9/16]" />
           <div>
-            <p className="pill mb-3">Your video is ready</p>
-            <p className="text-[var(--text-muted)]">Rendered from script {videoScriptIndex + 1}. Right-click to download.</p>
+            <p className="pill mb-3">{source === "example" ? "Rendered video" : "Your video is ready"}</p>
+            <p className="text-[var(--text-muted)]">
+              Rendered from script {videoScriptIndex + 1}
+              {scripts[videoScriptIndex] ? ` (${scripts[videoScriptIndex].archetype.replace(/^The\s+/i, "")})` : ""}.
+              {source === "live" ? " Right-click to download." : " AI creator, voiceover and captions, unedited."}
+            </p>
           </div>
         </div>
       )}
@@ -121,7 +125,7 @@ function BrandBrief({ brand }: { brand: BrandContext }) {
           {brand.delivery_emotion && <span className="tag">Delivery: {brand.delivery_emotion}</span>}
           {brand.brand_primary_color_hex && (
             <span className="tag flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full border border-black/10" style={{ background: brand.brand_primary_color_hex }} />
+              <span className="h-3 w-3 rounded-full border border-white/20" style={{ background: brand.brand_primary_color_hex }} />
               {brand.brand_primary_color_hex}
             </span>
           )}
