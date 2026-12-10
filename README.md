@@ -2,10 +2,18 @@
 
 **Paste a brand URL, get UGC ad scripts that sound human.**
 
-AdDiva reads any brand's website, writes a performance-marketing brief, and drafts three talking-head UGC ad scripts, each in a different proven format (Skeptic Convert, Cost Breakdown, Honest Try-On, Before-and-After, Authority Recommendation). The pipeline can also render the chosen script as an AI-avatar video through HeyGen. That step is switched off in the public demo.
+AdDiva reads any brand's website, writes a performance-marketing brief, and drafts three talking-head UGC ad scripts, each in a different proven format (Skeptic Convert, Cost Breakdown, Honest Try-On, Before-and-After, Authority Recommendation). The pipeline can also render the chosen script as an AI-avatar video through HeyGen, with the presenter picked to fit the brand.
 
-- **Live demo:** _added after deploy_
+- **Live demo:** https://addiva.onrender.com (the free API sleeps when idle, so the first run can take ~30s to wake it)
 - Built with Claude Sonnet (brief + scripts), Firecrawl (scraping), FastAPI, and Next.js.
+
+## Screenshots
+
+![AdDiva landing page: paste a brand URL, get ads that sound human](docs/screenshots/hero.jpg)
+
+![Demo window: the steps of a Snitch run beside the rendered 9:16 video](docs/screenshots/demo.jpg)
+
+![Results page for Rhode Skin: rendered video, brand brief and three scripts](docs/screenshots/results.jpg)
 
 ## Why it exists
 
@@ -22,10 +30,10 @@ URL ──► Firecrawl scrape ──► Claude: brand brief (JSON) ──► Cl
 | Scrape | `pipeline/scraper.py` | Main content only; fails clearly on JS-only or blocked sites |
 | Brand brief | `pipeline/brand_extractor.py` | Audience, pain point, benefits, proof, tone, CTA, colour, delivery emotion |
 | Scripts | `pipeline/script_generator.py` | 5 archetypes as few-shot examples; the model picks the 3 that fit |
-| Avatar pick | `pipeline/avatar_selector.py` | Keyword match against `config/avatars.json`, no LLM call |
+| Avatar pick | `pipeline/avatar_selector.py` | Whole-word tag match over the brief, filtered by audience gender, against 7 avatars in `config/avatars.json`; no LLM call |
 | Video | `pipeline/video_generator.py` | HeyGen v3 API; off unless `VIDEO_ENABLED=true` |
 
-The web app is a static Next.js export (`frontend/`) plus a small FastAPI backend (`server.py`). Six example runs ship with the site as static JSON (`frontend/public/examples/`), so visitors can browse real outputs at zero cost.
+The web app is a static Next.js export (`frontend/`) plus a small FastAPI backend (`server.py`). Seven example runs ship with the site as static JSON (`frontend/public/examples/`), five with a rendered video (`frontend/public/videos/`), so visitors can browse real outputs at zero cost.
 
 ### Public demo guardrails
 
@@ -83,7 +91,7 @@ To change the featured examples, edit `EXAMPLE_RUNS` in `scripts/build_examples.
 
 ## Deploy
 
-`render.yaml` is a Render Blueprint with two free services: `addiva` (static site) and `addiva-api` (Python). Create it from the repo in the Render dashboard, then enter `ANTHROPIC_API_KEY` and `FIRECRAWL_API_KEY` there. The free API sleeps after 15 idle minutes; the site pings it on load and tells the visitor if it's waking up.
+`render.yaml` is a Render Blueprint with two free services: `addiva` (static site) and `addiva-api` (Python). Create it from the repo in the Render dashboard, then enter `ANTHROPIC_API_KEY`, `FIRECRAWL_API_KEY` and `HEYGEN_API_KEY` there. The free API sleeps after 15 idle minutes; the site pings it on load and tells the visitor if it's waking up.
 
 ## Known limitations
 
