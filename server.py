@@ -40,7 +40,7 @@ def env_flag(name: str, default: bool = False) -> bool:
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 # Optional pattern for hosted front ends whose hostname has a generated suffix.
 ALLOWED_ORIGIN_REGEX = os.getenv("ALLOWED_ORIGIN_REGEX") or None
-# Off by default: HeyGen is the expensive part, and the key is disabled for now.
+# Off by default: HeyGen is the expensive part. The public demo turns it on, capped below.
 VIDEO_ENABLED = env_flag("VIDEO_ENABLED", False)
 MAX_JOBS_PER_IP = int(os.getenv("MAX_JOBS_PER_IP", "1"))
 MAX_JOBS_PER_DAY = int(os.getenv("MAX_JOBS_PER_DAY", "10"))
@@ -53,11 +53,21 @@ VIDEO_PAUSED_MESSAGE = (
     "The script is ready to drop into any avatar tool."
 )
 
-# Single friendly error for any pipeline failure (scrape blocked, API
-# outage, credits gone). Real details still print to the server log.
-FRIENDLY_ERROR = (
-    "We couldn't finish this one. Some sites block automated reading. "
-    "Try another brand URL, or browse the examples."
+# Visitor-facing errors. Real details still print to the server log.
+# A failed run never counts against the visitor's cap.
+# Failure while reading the site: most likely the site itself (blocked, JS-only).
+SITE_ERROR = (
+    "We couldn't read that site. Some sites block automated reading. "
+    "Your free run wasn't used. Try another brand URL, or browse the examples."
+)
+# Failure after the site was read: our side (AI service down, credits, bad output).
+SERVICE_ERROR = (
+    "Our AI service hit a problem on our side, not yours. "
+    "Your free run wasn't used. Try again later, or browse the examples."
+)
+VIDEO_ERROR = (
+    "The video didn't render on our side. Your video run wasn't used. "
+    "Try again later, or browse the examples."
 )
 
 job_limiter = UsageLimiter(MAX_JOBS_PER_IP, MAX_JOBS_PER_DAY)
@@ -127,7 +137,7 @@ def save_json(run_dir: str, name: str, data):
         json.dump(data, f, indent=2)
 
 
-def run_text_pipeline(job_id: str, url: str):
+def run_text_pipeline(job_id: str, url: str, ip: str):
     """scrape -> brand brief -> scripts, in a background thread so the request
     returns immediately. Each stage is saved under outputs/ like cli.py does."""
     job = jobs[job_id]
@@ -136,7 +146,12 @@ def run_text_pipeline(job_id: str, url: str):
         job["status"] = "scraping"
         site = scrape_site(url)
         save_json(run_dir, "scraped.json", site)
+    except Exception as e:
+        print(f"[job {job_id}] scrape error: {e!r}")
+        fail_job(job, SITE_ERROR, job_limiter, ip)
+        return
 
+    try:
         job["status"] = "extracting_brand"
         brand_context = extract_brand_context(site["markdown"])
         job["brand_context"] = brand_context
@@ -150,11 +165,16 @@ def run_text_pipeline(job_id: str, url: str):
         job["status"] = "ready_for_video"
     except Exception as e:
         print(f"[job {job_id}] pipeline error: {e!r}")
-        job["status"] = "error"
-        job["error"] = FRIENDLY_ERROR
+        fail_job(job, SERVICE_ERROR, job_limiter, ip)
 
 
-def run_video_generation(job_id: str, script_index: int, avatar_id: str, voice_id: str):
+def fail_job(job: dict, message: str, limiter: UsageLimiter, ip: str):
+    job["status"] = "error"
+    job["error"] = message
+    limiter.refund(ip)
+
+
+def run_video_generation(job_id: str, script_index: int, avatar_id: str, voice_id: str, ip: str):
     job = jobs[job_id]
     try:
         job["status"] = "generating_video"
@@ -174,8 +194,7 @@ def run_video_generation(job_id: str, script_index: int, avatar_id: str, voice_i
         save_json(job["run_dir"], "avatar_selection.json", job.get("avatar_selection", {}))
     except Exception as e:
         print(f"[job {job_id}] video generation error: {e!r}")
-        job["status"] = "error"
-        job["error"] = FRIENDLY_ERROR
+        fail_job(job, VIDEO_ERROR, video_limiter, ip)
 
 
 @app.get("/api/health")
@@ -199,8 +218,9 @@ def create_job(req: CreateJobRequest, request: Request):
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
 
+    ip = get_client_ip(request)
     try:
-        job_limiter.consume(get_client_ip(request))
+        job_limiter.consume(ip)
     except LimitExceeded as e:
         raise HTTPException(status_code=429, detail=str(e))
 
@@ -220,7 +240,7 @@ def create_job(req: CreateJobRequest, request: Request):
         "run_dir": run_dir,
     }
     # A plain thread (not async) because the pipeline uses blocking HTTP calls.
-    threading.Thread(target=run_text_pipeline, args=(job_id, url), daemon=True).start()
+    threading.Thread(target=run_text_pipeline, args=(job_id, url, ip), daemon=True).start()
     return {"job_id": job_id, "url": url}
 
 
@@ -245,8 +265,9 @@ def create_video(job_id: str, req: VideoRequest, request: Request):
     if not 0 <= req.script_index < len(job["scripts"] or []):
         raise HTTPException(status_code=422, detail="Invalid script_index")
 
+    ip = get_client_ip(request)
     try:
-        video_limiter.consume(get_client_ip(request))
+        video_limiter.consume(ip)
     except LimitExceeded as e:
         raise HTTPException(status_code=429, detail=str(e))
 
@@ -260,7 +281,7 @@ def create_video(job_id: str, req: VideoRequest, request: Request):
 
     threading.Thread(
         target=run_video_generation,
-        args=(job_id, req.script_index, avatar_id, voice_id),
+        args=(job_id, req.script_index, avatar_id, voice_id, ip),
         daemon=True,
     ).start()
     return {"status": "video_generation_started"}

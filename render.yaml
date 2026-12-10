@@ -17,8 +17,14 @@ services:
         sync: false # entered by the owner in the Render dashboard, never in the repo
       - key: FIRECRAWL_API_KEY
         sync: false
+      - key: HEYGEN_API_KEY
+        sync: false # entered by the owner in the Render dashboard
       - key: VIDEO_ENABLED
-        value: "false" # HeyGen is off; flip to true and add HEYGEN_API_KEY to bring video back
+        value: "true" # capped by MAX_VIDEOS_PER_IP / MAX_VIDEOS_PER_DAY below
+      - key: MAX_VIDEOS_PER_IP
+        value: "1"
+      - key: MAX_VIDEOS_PER_DAY
+        value: "3"
       - key: MAX_JOBS_PER_IP
         value: "1"
       - key: MAX_JOBS_PER_DAY

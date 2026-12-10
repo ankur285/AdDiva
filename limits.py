@@ -56,3 +56,11 @@ class UsageLimiter:
             )
         self._day_count += 1
         self._ip_counts[ip] = self._ip_counts.get(ip, 0) + 1
+
+    def refund(self, ip: str):
+        """Give back one use, e.g. when a run failed. A refund after the day
+        rolled over is dropped: the counts already reset."""
+        self._roll_day()
+        if self._ip_counts.get(ip, 0) > 0:
+            self._ip_counts[ip] -= 1
+            self._day_count = max(0, self._day_count - 1)

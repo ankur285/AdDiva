@@ -22,3 +22,9 @@ Next.js as a static export on Render's free static hosting, FastAPI as a free Re
 
 ## 2026-12: In-memory jobs and caps
 No database. Jobs and counters reset on restart, which is acceptable for a demo with a daily cap. If this ever needed real users, the first upgrade would be Redis or SQLite for jobs and limits.
+
+## 2026-12: Video back on, behind a hard cap
+The talking-head video is the most impressive part of the demo, so I turned it back on for the public site. Video is the costliest step, so it has its own cap: 1 per visitor and 3 per day in total. That puts a fixed ceiling on monthly HeyGen spend however far a link spreads. `VIDEO_ENABLED=false` switches it off again without a code change.
+
+## 2026-12: Failed runs don't cost the visitor, and errors say whose fault it is
+The first live test failed because the Anthropic account was out of credit. The visitor saw "some sites block automated reading" and lost their one run for the day. Now a failed run is refunded, and the message depends on the stage: a scrape failure points at the site, and anything after that says the problem is on our side. Showing a recruiter "your URL is the problem" when it was our billing would undercut the whole demo.
