@@ -58,3 +58,17 @@ def test_completed_render_returns_url(monkeypatch):
     started = FakeResponse(200, {"data": {"video_id": "v1"}})
     done = FakeResponse(200, {"data": {"status": "completed", "video_url": "https://x/v.mp4"}})
     assert render_with(monkeypatch, started, done) == "https://x/v.mp4"
+
+
+def test_vertical_video_fills_the_frame(monkeypatch):
+    sent = {}
+
+    def fake_post(url, json=None, headers=None):
+        sent.update(json)
+        return FakeResponse(200, {"data": {"video_id": "v1"}})
+
+    monkeypatch.setattr(vg.requests, "post", fake_post)
+    monkeypatch.setattr(vg.requests, "get", lambda *a, **k: FakeResponse(200, {"data": {"status": "completed", "video_url": "u"}}))
+    vg.generate_video("hi", "avatar", "voice", poll_interval=0)
+    assert sent["aspect_ratio"] == "9:16"
+    assert sent["fit"] == "cover"
