@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
+/* Dark theme. Accent words use a violet-to-coral gradient (our own palette). */
 :root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --border: rgba(20, 20, 20, 0.08);
-  --border-strong: rgba(20, 20, 20, 0.16);
-  --text: #141414;
-  --text-soft: #2e2e2e;
-  --text-muted: #6b6b6b;
-  --accent: #5b2eff;
-  --accent-tint: #efeaff;
-  --danger: #c2261d;
+  color-scheme: dark;
+  --bg: #0b0b10;
+  --surface: #14141b;
+  --surface-2: #1b1b24;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f4f4f7;
+  --text-soft: #d4d4dc;
+  --text-muted: #9b9ba8;
+  --accent: #a78bfa;
+  --accent-2: #ff8a65;
+  --accent-tint: rgba(167, 139, 250, 0.14);
+  --gradient: linear-gradient(95deg, #b79bff 0%, #e58bd0 50%, #ff8a65 100%);
+  --danger: #ff7a70;
   --font-body: "Manrope", sans-serif;
 }
 
@@ -37,6 +42,13 @@ body {
   outline-offset: 2px;
 }
 
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ---------- surfaces ---------- */
 .card {
   background: var(--surface);
@@ -46,13 +58,68 @@ body {
 
 .card-hover {
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .card-hover:hover {
   transform: translateY(-2px);
   border-color: var(--border-strong);
-  box-shadow: 0 14px 30px rgba(20, 20, 20, 0.07);
+  background: var(--surface-2);
+}
+
+/* App-window frame used by the landing demo and the progress screen. */
+.window {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 44px;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* 9:16 phone preview */
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-strong);
+}
+
+.caption {
+  display: inline;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.5;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 /* ---------- buttons ---------- */
@@ -74,7 +141,7 @@ body {
 }
 
 .btn-primary:hover {
-  opacity: 0.86;
+  opacity: 0.88;
 }
 
 .btn-outline {
@@ -84,7 +151,7 @@ body {
 }
 
 .btn-outline:hover {
-  background: rgba(20, 20, 20, 0.04);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .btn-primary:disabled,
@@ -118,12 +185,14 @@ body {
 
 .nav-link:hover {
   color: var(--text);
-  background: rgba(20, 20, 20, 0.04);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 /* ---------- labels ---------- */
 .pill {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   background: var(--accent-tint);
   color: var(--accent);
   font-size: 0.75rem;
@@ -133,14 +202,61 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* Outlined pill used above the hero headline */
+.pill-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.9rem 0.3rem 0.35rem;
+  border-radius: 999px;
+}
+
+.pill-outline b {
+  background: var(--gradient);
+  color: #14141b;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
 .tag {
   display: inline-block;
-  background: rgba(20, 20, 20, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
+}
+
+.chip {
+  white-space: nowrap;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.chip-active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
 }
 
 .eyebrow {
@@ -166,10 +282,14 @@ body {
 /* ---------- hero ---------- */
 .hero-glow {
   position: absolute;
-  inset: -20% -10% auto auto;
-  width: 60%;
-  height: 120%;
-  background: radial-gradient(closest-side, rgba(91, 46, 255, 0.13), transparent 70%);
+  left: 50%;
+  top: -10%;
+  width: min(1100px, 120vw);
+  height: 700px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(closest-side at 35% 50%, rgba(167, 139, 250, 0.18), transparent 70%),
+    radial-gradient(closest-side at 70% 55%, rgba(255, 138, 101, 0.1), transparent 70%);
   pointer-events: none;
 }
 
@@ -178,38 +298,27 @@ body {
   align-items: center;
   gap: 0.5rem;
   background: var(--surface);
-  border: 2px solid var(--text);
-  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
   padding: 0.4rem;
-  box-shadow: 0 18px 40px rgba(20, 20, 20, 0.08);
-  transition: border-color 0.15s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .url-bar:focus-within {
   border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-tint), 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
 .url-bar input::placeholder {
-  color: #a3a3a3;
+  color: #6c6c78;
 }
 
-.phone-card {
-  position: absolute;
-  width: 230px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 1.1rem 1.2rem 1.2rem;
-  box-shadow: 0 24px 50px rgba(20, 20, 20, 0.1);
+.no-scrollbar {
+  scrollbar-width: none;
 }
-
-.phone-card-0 { top: 2%; left: 4%; --rot: -6deg; animation-delay: 0s; }
-.phone-card-1 { top: 10%; right: 0; --rot: 5deg; animation-delay: 1.4s; }
-.phone-card-2 { bottom: 4%; left: 0; --rot: 4deg; animation-delay: 0.7s; }
-.phone-card-3 { bottom: 0; right: 6%; --rot: -4deg; animation-delay: 2.1s; }
-
-.phone-card {
-  transform: rotate(var(--rot, 0deg));
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* ---------- status dots ---------- */
@@ -221,16 +330,17 @@ body {
   margin-right: 0.5rem;
   vertical-align: middle;
 }
-.dot-ok { background: #1f9d55; }
-.dot-warn { background: #d99a00; }
-.dot-idle { background: #c4c4c4; }
+.dot-ok { background: #34d399; }
+.dot-warn { background: #fbbf24; }
+.dot-idle { background: #55555f; }
 
 /* ---------- tabs ---------- */
 .tabs {
   display: flex;
   gap: 0.35rem;
   padding: 0.3rem;
-  background: rgba(20, 20, 20, 0.05);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
   border-radius: 14px;
   overflow-x: auto;
 }
@@ -253,21 +363,18 @@ body {
 }
 
 .tab-active {
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
-  box-shadow: 0 1px 3px rgba(20, 20, 20, 0.1);
+  box-shadow: 0 0 0 1px var(--border-strong);
 }
 
 /* ---------- loading ---------- */
 .skeleton {
-  background: linear-gradient(90deg, #f1f0ec 0%, #f8f7f4 50%, #f1f0ec 100%);
+  background: linear-gradient(90deg, #15151c 0%, #1e1e27 50%, #15151c 100%);
   background-size: 200% 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .phone-card {
-    animation: floaty 7s ease-in-out infinite;
-  }
   .skeleton {
     animation: shimmer 1.4s linear infinite;
   }
@@ -275,11 +382,9 @@ body {
     border-top-color: transparent !important;
     animation: spin 0.9s linear infinite;
   }
-}
-
-@keyframes floaty {
-  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
-  50% { transform: translateY(-12px) rotate(var(--rot, 0deg)); }
+  .fade-in {
+    animation: fade-in 0.35s ease both;
+  }
 }
 
 @keyframes shimmer {
@@ -289,4 +394,9 @@ body {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
 }

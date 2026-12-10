@@ -51,6 +51,12 @@ export type ExampleSummary = {
   category: string;
   pitch: string;
   color: string | null;
+  has_video?: boolean;
+};
+
+export type ExampleVideo = {
+  src: string;
+  script_index: number;
 };
 
 export type Example = {
@@ -58,6 +64,7 @@ export type Example = {
   url: string;
   brand_context: BrandContext;
   scripts: Script[];
+  video?: ExampleVideo;
 };
 
 export class ApiError extends Error {
@@ -114,6 +121,12 @@ export async function loadExample(slug: string): Promise<Example> {
 export function shortCategory(category?: string): string {
   if (!category) return "";
   return category.split(/\s[—–-]\s|\/|\(|,/)[0].trim();
+}
+
+// Model output sometimes appends domains, e.g. "Snitch (snitch.com / snitch.co.in)".
+export function displayName(name: string | undefined, url: string): string {
+  const clean = (name ?? "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  return clean || hostOf(url);
 }
 
 export function hostOf(url: string): string {

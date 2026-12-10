@@ -19,7 +19,7 @@ export function Header({ onNav }: { onNav: (section?: string) => void }) {
           <Logo />
         </button>
         <nav className="flex items-center gap-1 sm:gap-2 text-sm font-semibold">
-          <button onClick={() => onNav("how")} className="nav-link hidden sm:inline-block">
+          <button onClick={() => onNav("demo")} className="nav-link hidden sm:inline-block">
             How it works
           </button>
           <button onClick={() => onNav("examples")} className="nav-link">
