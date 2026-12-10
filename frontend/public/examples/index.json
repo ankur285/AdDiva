@@ -6,7 +6,7 @@
     "category": "e-commerce",
     "pitch": "Indian specialty coffee roaster that sources directly from Indian farms and delivers freshly roasted beans, capsules, cold brew, and no-equipment brews to your door",
     "color": "#1B3A6B",
-    "has_video": false
+    "has_video": true
   },
   {
     "slug": "www-boat-lifestyle-com",
@@ -15,7 +15,7 @@
     "category": "e-commerce",
     "pitch": "Affordable Indian consumer electronics brand selling earbuds, headphones, smartwatches, speakers, and accessories with a youth-first design edge",
     "color": "#E8001C",
-    "has_video": false
+    "has_video": true
   },
   {
     "slug": "www-rhodeskin-com",
@@ -24,7 +24,7 @@
     "category": "e-commerce",
     "pitch": "Minimalist, glowy skincare-meets-makeup products designed to give you that effortless 'glazed' look — peptide lip treatments, blushes, luminizers, and hydrating mists that blur the line between skincare and beauty",
     "color": "#E8D5C4",
-    "has_video": false
+    "has_video": true
   },
   {
     "slug": "drinkpoppi-com",
@@ -42,7 +42,7 @@
     "category": "Consumer electronics e-commerce",
     "pitch": "A consumer tech brand making smartphones, earbuds, and headphones with distinctive transparent design and standout features at competitive prices",
     "color": null,
-    "has_video": false
+    "has_video": true
   },
   {
     "slug": "www-sprinklr-com",
@@ -60,6 +60,6 @@
     "category": "e-commerce",
     "pitch": "Indian men's fast-fashion brand offering trendy, affordable clothing for style-conscious young men",
     "color": null,
-    "has_video": false
+    "has_video": true
   }
 ]

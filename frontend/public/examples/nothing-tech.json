@@ -48,5 +48,9 @@
       "cta": "If you want the ones I'd actually recommend for daily use, they're linked below.",
       "full_script": "I review audio gear and the number one thing people get wrong buying earbuds is ignoring the microphone. Everyone obsesses over ANC and ignores call quality. The Nothing ear 3a has a Super Mic system that actually isolates your voice in wind and noise - I tested it on a busy street and the person on the other end heard me clearly. It also has Audio Snapshot, which records your environment so you can capture a sound reference. Forty-one hours total battery. These are functional features, not spec-sheet padding. If you want the ones I'd actually recommend for daily use, they're linked below."
     }
-  ]
+  ],
+  "video": {
+    "src": "/videos/nothing-tech.mp4",
+    "script_index": 2
+  }
 }

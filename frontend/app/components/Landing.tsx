@@ -190,7 +190,7 @@ function DemoBody({
             title={video ? "Rendered the video" : "Video"}
             detail={
               video
-                ? "AI creator, voiceover and captions"
+                ? "AI creator and voiceover"
                 : videoEnabled
                   ? "Render any script as a talking-head video on a live run"
                   : "Turned off for now in this MVP; the script works in any avatar tool"

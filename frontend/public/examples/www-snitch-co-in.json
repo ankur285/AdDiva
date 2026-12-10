@@ -45,5 +45,9 @@
       "cta": "Drop your questions in the comments if you're on the fence — happy to answer. Link's in the bio if you want to just go for it.",
       "full_script": "My stylist friend told me Indian fast fashion brands weren't worth it. Then he borrowed my Snitch jacket. I assumed affordable meant it'd look cheap in person — wrong. The fabric actually holds its shape, and three washes in, the print hasn't cracked or faded. My friend literally asked me which brand it was before returning it. That's when I stopped overthinking it. Drop your questions in the comments if you're on the fence — happy to answer. Link's in the bio if you want to just go for it."
     }
-  ]
+  ],
+  "video": {
+    "src": "/videos/www-snitch-co-in.mp4",
+    "script_index": 0
+  }
 }
