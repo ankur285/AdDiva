@@ -31,3 +31,6 @@ The first live test failed because the Anthropic account was out of credit. The 
 
 ## 2026-12: Dark landing page built around a product mockup
 Reworked the UI after looking at how AI ad tools present themselves: dark theme, one centred headline, and a mockup window instead of a "How it works" grid. Five chips (one per script format) switch the mockup between real example runs: steps on the left, a 9:16 preview on the right. It shows the product instead of describing it. Kept it MVP-sized: no extra sections, our own colours and copy. Where no rendered video exists, the phone plays the script as captions and is labelled "Script preview" so it never passes for a real ad.
+
+## 2026-12: More avatars, matched by gender and whole words
+Four avatars took the cast to seven, and the matcher still runs without an LLM. Two fixes made it trustworthy. First, tags match whole words only, so "app" no longer matches "apparel". Second, if the brief names the audience's gender ("Indian men aged 18–30"), only avatars of that gender are considered. I also ask HeyGen to fill the 9:16 frame (`fit: cover`); left to choose, it letterboxed landscape looks into a thin strip. One demo video (Nothing) uses a manual override to show the expert avatar. The matcher would pick the gadget avatar for that brand, and I left that honest rather than adding a special case.
