@@ -151,7 +151,7 @@ function ScriptCard({ index, script, source, config, actionError, onGenerateVide
   const videoEnabled = source === "live" && config?.video_enabled && onGenerateVideo;
   const pausedMessage =
     config?.video_paused_message ??
-    "Video rendering is paused in this demo to keep costs at zero. The script is ready to drop into any avatar tool.";
+    "AdDiva is an MVP project, so AI video generation is temporarily turned off by the creator. Your script is ready to drop into any avatar tool.";
 
   async function copy() {
     try {

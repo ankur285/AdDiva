@@ -193,7 +193,7 @@ function DemoBody({
                 ? "AI creator, voiceover and captions"
                 : videoEnabled
                   ? "Render any script as a talking-head video on a live run"
-                  : "Script is ready for any avatar tool"
+                  : "Turned off for now in this MVP; the script works in any avatar tool"
             }
             done={!!video}
           />

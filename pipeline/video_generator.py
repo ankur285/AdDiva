@@ -24,6 +24,20 @@ import requests
 
 HEYGEN_BASE = "https://api.heygen.com"
 
+
+class VideoUnavailableError(RuntimeError):
+    """The HeyGen account can't render right now (no credit, plan paused, key
+    revoked). Unlike a one-off render failure, retrying won't help."""
+
+
+# Markers HeyGen uses for billing/plan problems, in failure codes and error bodies.
+_ACCOUNT_PROBLEM_MARKERS = ("CREDIT", "PAYMENT", "QUOTA", "INSUFFICIENT", "PLAN")
+
+
+def _is_account_problem(text: str) -> bool:
+    upper = (text or "").upper()
+    return any(m in upper for m in _ACCOUNT_PROBLEM_MARKERS)
+
 # v3 has no emotion field. This maps our brand_context emotions to
 # speed/pitch nudges as a rough approximation until/unless HeyGen exposes
 # real emotion control on v3.
@@ -73,6 +87,8 @@ def generate_video(
     resp = requests.post(f"{HEYGEN_BASE}/v3/videos", json=payload, headers=headers)
     if not resp.ok:
         print(f"HeyGen error {resp.status_code}: {resp.text}")
+        if resp.status_code in (401, 402, 403) or _is_account_problem(resp.text):
+            raise VideoUnavailableError(f"HeyGen account can't render: {resp.status_code} {resp.text[:200]}")
     resp.raise_for_status()
     video_id = resp.json()["data"]["video_id"]
 
@@ -95,8 +111,11 @@ def generate_video(
             return status_data["video_url"]
         if status == "failed":
             # v3 reports failure_code / failure_message; older replies used "error".
+            code = status_data.get("failure_code") or ""
             reason = status_data.get("failure_message") or status_data.get("error")
-            raise RuntimeError(f"Video generation failed: {status_data.get('failure_code')} {reason}")
+            if _is_account_problem(code):
+                raise VideoUnavailableError(f"HeyGen account can't render: {code} {reason}")
+            raise RuntimeError(f"Video generation failed: {code} {reason}")
 
         print(f"  status: {status}, waiting {poll_interval}s...")
         time.sleep(poll_interval)

@@ -52,6 +52,12 @@ export default function Home() {
         setJob(next);
         if (next.status === "ready_for_video" || next.status === "video_ready") {
           setShown({ kind: "live", job: next });
+        } else if (next.status === "error" && next.scripts) {
+          // The video step failed, but the scripts are fine: keep them on screen,
+          // show why below them, and re-read config in case video got switched off.
+          setShown({ kind: "live", job: next });
+          setFormError(next.error);
+          api.config().then(setConfig).catch(() => {});
         }
       } catch (e) {
         if (e instanceof ApiError && e.status === 404) {
@@ -130,7 +136,7 @@ export default function Home() {
   let body;
   if (job && inProgress) {
     body = <Progress key={job.status === "generating_video" ? "video" : "text"} job={job} />;
-  } else if (job && job.status === "error") {
+  } else if (job && job.status === "error" && !job.scripts) {
     body = <ErrorState message={job.error} onReset={() => reset()} />;
   } else if (shown) {
     body = (

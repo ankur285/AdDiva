@@ -18,6 +18,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(server, "scrape_site", lambda url: {"url": url, "markdown": "m" * 200})
     monkeypatch.setattr(server, "extract_brand_context", lambda md: BRAND)
     monkeypatch.setattr(server, "generate_scripts", lambda b: SCRIPTS)
+    monkeypatch.setattr(server, "video_tripped", False)
     server.jobs.clear()
     return TestClient(server.app)
 
@@ -89,6 +90,34 @@ def test_video_failure_gives_video_run_back(client, monkeypatch):
     job = wait_for(client, job_id, {"error"})
     assert job["error"] == server.VIDEO_ERROR
     assert server.video_limiter.remaining("testclient") == 1
+    # A one-off render failure doesn't switch video off for everyone.
+    assert client.get("/api/config").json()["video_enabled"] is True
+
+
+def test_heygen_account_problem_turns_video_off_with_mvp_message(client, monkeypatch):
+    monkeypatch.setattr(server, "VIDEO_ENABLED", True)
+    monkeypatch.setattr(server, "video_limiter", UsageLimiter(per_ip=5, per_day=5))
+    monkeypatch.setattr(server, "select_avatar", lambda b: {"avatar_id": "a", "voice_id": "v"})
+
+    def no_credit(*args, **kwargs):
+        raise server.VideoUnavailableError("MOVIO_PAYMENT_INSUFFICIENT_CREDIT")
+
+    monkeypatch.setattr(server, "generate_video", no_credit)
+    job_id = client.post("/api/jobs", json={"url": "acme.com"}).json()["job_id"]
+    wait_for(client, job_id, {"ready_for_video"})
+    assert client.post(f"/api/jobs/{job_id}/video", json={"script_index": 0}).status_code == 200
+    job = wait_for(client, job_id, {"error"})
+
+    assert job["error"] == server.VIDEO_PAUSED_MESSAGE
+    assert "MVP" in job["error"]
+    assert job["scripts"]  # scripts survive, so the page can keep showing them
+    assert server.video_limiter.remaining("testclient") == 5
+    config = client.get("/api/config").json()
+    assert config["video_enabled"] is False
+    assert config["video_paused_message"] == server.VIDEO_PAUSED_MESSAGE
+    # Nobody else gets to hit HeyGen until a restart.
+    res = client.post(f"/api/jobs/{job_id}/video", json={"script_index": 0})
+    assert res.status_code == 503
 
 
 def test_second_run_from_same_visitor_is_capped(client):
