@@ -29,9 +29,10 @@ The web app is a static Next.js export (`frontend/`) plus a small FastAPI backen
 
 ### Public demo guardrails
 
-- Video rendering is off (`VIDEO_ENABLED=false`).
+- Video rendering is on but capped at **1 per visitor per day** and **3 per day in total** (`MAX_VIDEOS_PER_IP` / `MAX_VIDEOS_PER_DAY`). Set `VIDEO_ENABLED=false` to switch it off.
 - Live runs are capped at **1 per visitor per day** and **10 per day in total** (`limits.py`, set by env vars). The daily total is the hard spend cap.
 - Bad URLs (localhost, raw IPs, junk) are rejected before any paid call.
+- A run that fails gives the visitor their run back, and the error says whether the site couldn't be read or the problem was on our side.
 
 ## Run it locally
 

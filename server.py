@@ -40,7 +40,7 @@ def env_flag(name: str, default: bool = False) -> bool:
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 # Optional pattern for hosted front ends whose hostname has a generated suffix.
 ALLOWED_ORIGIN_REGEX = os.getenv("ALLOWED_ORIGIN_REGEX") or None
-# Off by default: HeyGen is the expensive part, and the key is disabled for now.
+# Off by default: HeyGen is the expensive part. The public demo turns it on, capped below.
 VIDEO_ENABLED = env_flag("VIDEO_ENABLED", False)
 MAX_JOBS_PER_IP = int(os.getenv("MAX_JOBS_PER_IP", "1"))
 MAX_JOBS_PER_DAY = int(os.getenv("MAX_JOBS_PER_DAY", "10"))
