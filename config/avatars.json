@@ -1,84 +1,60 @@
 {
   "avatars": [
     {
+      "label": "streetwear_male_sawyer",
+      "gender": "male",
+      "avatar_id": "c967938e10ec48f68f76e0579190de83",
+      "voice_id": "192038b460ae40cbb1ee946ff5caa459",
+      "tags": ["fashion", "apparel", "clothing", "clothes", "streetwear", "outfit", "style", "sneaker", "shoe", "footwear", "grooming", "menswear", "jacket", "tee", "denim"],
+      "notes": "HeyGen 'Sawyer' (group 05f88a5681a14c868d26c4acebc72423), portrait look: navy tee with podcast mic. Men's fashion, streetwear, grooming."
+    },
+    {
+      "label": "beauty_female_gala",
+      "gender": "female",
+      "avatar_id": "Gala_sitting_sofa_front_close",
+      "voice_id": "35b75145af9041b298c720f23375f578",
+      "tags": ["beauty", "skincare", "skin", "makeup", "cosmetics", "glow", "lip", "serum", "haircare", "hair", "fragrance", "nail", "glazed", "peptide", "fashion", "apparel", "jewellery", "jewelry"],
+      "notes": "HeyGen 'Gala' (group 1727664276), studio look 'Sofa Front 2' (landscape, centred, crops to 9:16). Beauty, skincare, women's fashion."
+    },
+    {
+      "label": "home_female_liza",
+      "gender": "female",
+      "avatar_id": "edae2c89971c4486bf9b9b698e4ce7f1",
+      "voice_id": "96a7560392c44869a4b66ac849be59a5",
+      "tags": ["food", "coffee", "tea", "cooking", "kitchen", "recipe", "snack", "spice", "grocery", "home", "kitchenware", "cookware", "furniture", "decor", "parenting", "baby", "kids", "family", "brew", "roaster"],
+      "notes": "HeyGen 'Liza' (group 3727ecd034ef4248afea2a3443f7d2b7), look 'Kitchen 2'. Food, coffee, home, kitchen, family."
+    },
+    {
       "label": "casual_female_1",
+      "gender": "female",
       "avatar_id": "925202cc941842928c8506a43b704a09",
       "voice_id": "4754e1ec667544b0bd18cdf4bec7d6a7",
-      "tags": [
-        "casual",
-        "female",
-        "young",
-        "friendly",
-        "beauty",
-        "skincare",
-        "skin",
-        "makeup",
-        "cosmetics",
-        "shopping",
-        "fashion",
-        "apparel",
-        "haircare",
-        "wellness",
-        "lifestyle",
-        "home",
-        "kitchenware",
-        "furniture",
-        "decor",
-        "parenting",
-        "baby",
-        "kids",
-        "food",
-        "snacks",
-        "beverage",
-        "nutrition"
-      ],
-      "notes": "Beauty, skincare, makeup, fashion/apparel, shopping, lifestyle, home/kitchenware, parenting/baby, general food & beverage"
+      "tags": ["casual", "friendly", "lifestyle", "wellness", "beverage", "drink", "soda", "juice", "nutrition", "healthy", "gut", "prebiotic", "shopping", "subscription", "pet", "travel"],
+      "notes": "HeyGen 'UGC Female 1'. Drinks, wellness, lifestyle; general female fallback."
     },
     {
       "label": "casual_male_1",
+      "gender": "male",
       "avatar_id": "c787a6ec712647ea8f07afa4c55b9184",
       "voice_id": "09c3d65e44e247dd8b78a97a903feb58",
-      "tags": [
-        "casual",
-        "male",
-        "young",
-        "friendly",
-        "tech",
-        "technology",
-        "gadget",
-        "gadgets",
-        "electronics",
-        "accessories",
-        "wearable",
-        "fitness",
-        "gym",
-        "workout",
-        "sports",
-        "outdoor",
-        "saas",
-        "software",
-        "app",
-        "startup",
-        "productivity",
-        "finance",
-        "fintech",
-        "banking",
-        "pet",
-        "pets",
-        "supplements",
-        "protein",
-        "travel",
-        "hospitality",
-        "adventure"
-      ],
-      "notes": "Tech, gadgets, accessories, fitness, sports, apps/SaaS, finance/fintech, pets, supplements, travel"
+      "tags": ["casual", "friendly", "tech", "gadget", "electronics", "audio", "earbuds", "headphones", "smartwatch", "speaker", "wearable", "fitness", "gym", "workout", "sports", "outdoor", "gaming", "supplements", "protein", "fintech", "app"],
+      "notes": "HeyGen 'UGC Male 1'. Gadgets, audio, fitness, sports, apps; general male fallback."
     },
     {
-      "label": "professional_neutral_1",
+      "label": "expert_male_raul",
+      "gender": "male",
+      "avatar_id": "Raul_standing_casualsofa_front_close",
+      "voice_id": "a426f8a763824ceaad3a2eb29c68e121",
+      "tags": ["professional", "expert", "b2b", "saas", "enterprise", "software", "platform", "leaders", "teams", "business", "premium", "design", "smartphone", "phone", "finance", "banking", "insurance", "productivity"],
+      "notes": "HeyGen 'Raul' (group 1727698066), studio look 'Casual Sofa Front 2' (turtleneck, centred). Expert voice for B2B, SaaS, premium tech."
+    },
+    {
+      "label": "professional_female_1",
+      "gender": "female",
       "avatar_id": "718dce8f6f4946479ee5388462714179",
       "voice_id": "330290724a1b470fb63153f34d4c0183",
-      "tags": ["professional", "serious", "neutral", "enterprise", "b2b", "corporate"],
-      "notes": "Fallback for B2B/enterprise brands where UGC style still doesn't quite fit"
+      "tags": ["professional", "serious", "enterprise", "b2b", "corporate", "healthcare", "legal", "education"],
+      "notes": "HeyGen 'Professional_female'. Corporate fallback, and the female option for B2B."
     }
   ]
 }
