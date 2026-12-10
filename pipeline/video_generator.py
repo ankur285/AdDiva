@@ -72,6 +72,9 @@ def generate_video(
         "script": script_text,
         "voice_id": voice_id,
         "aspect_ratio": "9:16",
+        # Fill the vertical frame. Without this, HeyGen letterboxes landscape
+        # looks (a thin strip with the background colour above and below).
+        "fit": "cover",
         "resolution": "1080p",
     }
 
