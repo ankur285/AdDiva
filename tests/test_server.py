@@ -43,15 +43,52 @@ def test_happy_path_returns_brief_and_scripts(client):
     assert "run_dir" not in job
 
 
-def test_pipeline_failure_shows_friendly_error(client, monkeypatch):
+def test_scrape_failure_blames_site_and_gives_run_back(client, monkeypatch):
     def boom(url):
         raise ValueError("blocked")
 
     monkeypatch.setattr(server, "scrape_site", boom)
     job_id = client.post("/api/jobs", json={"url": "https://acme.com"}).json()["job_id"]
     job = wait_for(client, job_id, {"error"})
-    assert job["error"] == server.FRIENDLY_ERROR
+    assert job["error"] == server.SITE_ERROR
     assert "blocked" not in job["error"]
+    assert client.get("/api/config").json()["runs_remaining"] == 1
+
+
+def test_ai_failure_blames_us_and_gives_run_back(client, monkeypatch):
+    def out_of_credit(md):
+        raise RuntimeError("credit balance is too low")
+
+    monkeypatch.setattr(server, "extract_brand_context", out_of_credit)
+    job_id = client.post("/api/jobs", json={"url": "acme.com"}).json()["job_id"]
+    job = wait_for(client, job_id, {"error"})
+    assert job["error"] == server.SERVICE_ERROR
+    assert "credit" not in job["error"]
+    # The visitor can try again straight away.
+    assert client.post("/api/jobs", json={"url": "acme.com"}).status_code == 200
+
+
+def test_successful_run_is_not_given_back(client):
+    job_id = client.post("/api/jobs", json={"url": "acme.com"}).json()["job_id"]
+    wait_for(client, job_id, {"ready_for_video"})
+    assert client.get("/api/config").json()["runs_remaining"] == 0
+
+
+def test_video_failure_gives_video_run_back(client, monkeypatch):
+    monkeypatch.setattr(server, "VIDEO_ENABLED", True)
+    monkeypatch.setattr(server, "video_limiter", UsageLimiter(per_ip=1, per_day=3))
+    monkeypatch.setattr(server, "select_avatar", lambda b: {"avatar_id": "a", "voice_id": "v"})
+
+    def heygen_down(*args, **kwargs):
+        raise RuntimeError("HeyGen 500")
+
+    monkeypatch.setattr(server, "generate_video", heygen_down)
+    job_id = client.post("/api/jobs", json={"url": "acme.com"}).json()["job_id"]
+    wait_for(client, job_id, {"ready_for_video"})
+    assert client.post(f"/api/jobs/{job_id}/video", json={"script_index": 0}).status_code == 200
+    job = wait_for(client, job_id, {"error"})
+    assert job["error"] == server.VIDEO_ERROR
+    assert server.video_limiter.remaining("testclient") == 1
 
 
 def test_second_run_from_same_visitor_is_capped(client):
@@ -96,3 +133,17 @@ def test_daily_cap_and_rollover():
     day["v"] = "2026-12-09"
     limiter.consume("c")
     assert limiter.remaining("c") == 1
+
+
+def test_refund_gives_back_one_use_and_never_goes_negative():
+    limiter = UsageLimiter(per_ip=1, per_day=2, today=lambda: "2026-12-10")
+    limiter.consume("a")
+    limiter.refund("a")
+    assert limiter.remaining("a") == 1
+    limiter.refund("a")  # nothing to give back
+    limiter.refund("b")
+    assert limiter.remaining("a") == 1
+    limiter.consume("a")
+    limiter.consume("b")
+    with pytest.raises(LimitExceeded):
+        limiter.consume("c")
