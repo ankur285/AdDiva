@@ -51,5 +51,9 @@
       "cta": "The two products are linked below if you want to try the swap.",
       "full_script": "This was my makeup routine. This is it now. I used to do foundation, concealer, highlight, blush, setting spray — every single morning. Now it's the Rhode pocket blush and glazing mist. Same result, I promise. My skin actually looks better because it's getting peptides instead of being suffocated by coverage I didn't need. The two products are linked below if you want to try the swap."
     }
-  ]
+  ],
+  "video": {
+    "src": "/videos/www-rhodeskin-com.mp4",
+    "script_index": 2
+  }
 }

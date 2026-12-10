@@ -27,7 +27,7 @@ from pipeline.avatar_selector import select_avatar
 from pipeline.brand_extractor import extract_brand_context
 from pipeline.scraper import scrape_site
 from pipeline.script_generator import generate_scripts
-from pipeline.video_generator import generate_video
+from pipeline.video_generator import VideoUnavailableError, generate_video
 
 load_dotenv()
 
@@ -48,10 +48,20 @@ MAX_VIDEOS_PER_IP = int(os.getenv("MAX_VIDEOS_PER_IP", "1"))
 MAX_VIDEOS_PER_DAY = int(os.getenv("MAX_VIDEOS_PER_DAY", "3"))
 OUTPUTS_DIR = os.getenv("OUTPUTS_DIR", "outputs")
 
+# Shown whenever video is off: switched off in config, or tripped below.
 VIDEO_PAUSED_MESSAGE = (
-    "Video rendering is paused in this demo to keep costs at zero. "
-    "The script is ready to drop into any avatar tool."
+    "AdDiva is an MVP project, so AI video generation is temporarily turned off by the creator. "
+    "Your script is ready to drop into any avatar tool."
 )
+
+# Set when HeyGen says the account can't render (no credit, plan paused, key
+# revoked). Turns video off for everyone until the server restarts, so later
+# visitors see the message instead of hitting the same failure.
+video_tripped = False
+
+
+def video_available() -> bool:
+    return VIDEO_ENABLED and not video_tripped
 
 # Visitor-facing errors. Real details still print to the server log.
 # A failed run never counts against the visitor's cap.
@@ -175,6 +185,7 @@ def fail_job(job: dict, message: str, limiter: UsageLimiter, ip: str):
 
 
 def run_video_generation(job_id: str, script_index: int, avatar_id: str, voice_id: str, ip: str):
+    global video_tripped
     job = jobs[job_id]
     try:
         job["status"] = "generating_video"
@@ -192,6 +203,10 @@ def run_video_generation(job_id: str, script_index: int, avatar_id: str, voice_i
         with open(os.path.join(job["run_dir"], "video_url.txt"), "w") as f:
             f.write(video_url)
         save_json(job["run_dir"], "avatar_selection.json", job.get("avatar_selection", {}))
+    except VideoUnavailableError as e:
+        video_tripped = True
+        print(f"[job {job_id}] video turned off, HeyGen account problem: {e!r}")
+        fail_job(job, VIDEO_PAUSED_MESSAGE, video_limiter, ip)
     except Exception as e:
         print(f"[job {job_id}] video generation error: {e!r}")
         fail_job(job, VIDEO_ERROR, video_limiter, ip)
@@ -205,8 +220,8 @@ def health():
 @app.get("/api/config")
 def get_config(request: Request):
     return {
-        "video_enabled": VIDEO_ENABLED,
-        "video_paused_message": None if VIDEO_ENABLED else VIDEO_PAUSED_MESSAGE,
+        "video_enabled": video_available(),
+        "video_paused_message": None if video_available() else VIDEO_PAUSED_MESSAGE,
         "runs_remaining": job_limiter.remaining(get_client_ip(request)),
     }
 
@@ -254,7 +269,7 @@ def get_job(job_id: str):
 
 @app.post("/api/jobs/{job_id}/video")
 def create_video(job_id: str, req: VideoRequest, request: Request):
-    if not VIDEO_ENABLED:
+    if not video_available():
         raise HTTPException(status_code=503, detail=VIDEO_PAUSED_MESSAGE)
 
     job = jobs.get(job_id)

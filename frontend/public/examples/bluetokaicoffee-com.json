@@ -50,5 +50,9 @@
       "cta": "If you've been avoiding specialty coffee because you think you need fancy gear, you don't. Link's below, try it yourself.",
       "full_script": "I have no coffee equipment, no grinder, no French press — so I tried the Blue Tokai Easy Pour bag. Honest review. Okay so you literally just tear it open, hang it on your mug, and pour hot water through. That's it. The coffee is from Kalledeverapura estate — whatever that means, it actually tastes like something, not just bitter water. One con: it brews slower than I expected, maybe three minutes. But the flavour was genuinely good. Not 'for a bag' good — just good. If you've been avoiding specialty coffee because you think you need fancy gear, you don't. Link's below, try it yourself."
     }
-  ]
+  ],
+  "video": {
+    "src": "/videos/bluetokaicoffee-com.mp4",
+    "script_index": 2
+  }
 }

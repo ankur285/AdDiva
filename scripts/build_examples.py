@@ -29,6 +29,8 @@ VIDEO_SCRIPTS = {
     "www-snitch-co-in-20260813-152423": 0,
     "www-boat-lifestyle-com-20260817-153011": 0,
     "bluetokaicoffee-com-20260813-155126": 2,
+    "www-rhodeskin-com-20260813-154840": 2,
+    "nothing-tech-20260813-152120": 2,
 }
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
